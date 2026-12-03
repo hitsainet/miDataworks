@@ -1,0 +1,5612 @@
+{
+  "format": "midataworks.ui-call-index/v1",
+  "generator": "frontend/scripts/parity/ui-call-index.mjs",
+  "entry": "src/main.tsx",
+  "wrapper": "src/api/client.ts api",
+  "counts": {
+    "calls": 252,
+    "unmounted": 8,
+    "unresolved": 0,
+    "sockets": 0,
+    "modules_loaded": 291
+  },
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:7",
+      "client": "healthApi.get",
+      "via": "api",
+      "callers": [
+        "src/stores/healthStore.ts:18"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/stores/healthStore.ts:useHealthStore.fetchHealth",
+        "src/api/endpoints.ts:healthApi.get"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agent-access",
+      "body_keys": [],
+      "site": "src/api/agentAccess.ts:7",
+      "client": "agentAccessApi.get",
+      "via": "api",
+      "callers": [
+        "src/stores/agentAccessStore.ts:19"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/settings/AgentAccessCard.tsx:AgentAccessCard",
+        "src/stores/agentAccessStore.ts:useAgentAccessStore.fetchAccess",
+        "src/api/agentAccess.ts:agentAccessApi.get"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/agreement-reports",
+      "body_keys": [
+        "judge_label_run_id",
+        "probe_label_run_id",
+        "reference",
+        "send_disagreements_to_review",
+        "split",
+        "training_version_id",
+        "version_id"
+      ],
+      "site": "src/api/detectorSets.ts:45",
+      "client": "detectorSetsApi.createAgreementReport",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:376"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/components/detectorSets/AgreementReportForm.tsx:AgreementReportForm",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.createAgreementReport",
+        "src/api/detectorSets.ts:detectorSetsApi.createAgreementReport"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/approvals",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:54",
+      "client": "approvalsApi.pending",
+      "via": "api",
+      "callers": [
+        "src/stores/approvalsStore.ts:188"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/approvals/ApprovalsBanner.tsx:ApprovalsBanner",
+        "src/stores/approvalsStore.ts:useApprovalsStore.fetchPending",
+        "src/api/endpoints.ts:approvalsApi.pending"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/approvals",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:63",
+      "client": "approvalsApi.history",
+      "via": "api",
+      "callers": [
+        "src/stores/approvalsStore.ts:105"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/approvals/ApprovalsBanner.tsx:ApprovalsBanner",
+        "src/stores/approvalsStore.ts:useApprovalsStore",
+        "src/api/endpoints.ts:approvalsApi.history"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/approvals/approve-batch",
+      "body_keys": [
+        "approval_ids",
+        "kind"
+      ],
+      "site": "src/api/endpoints.ts:58",
+      "client": "approvalsApi.approveBatch",
+      "via": "api",
+      "callers": [
+        "src/stores/approvalsStore.ts:200"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/approvals/ApprovalsBanner.tsx:ApprovalsBanner",
+        "src/components/approvals/ApproveAll.tsx:ApproveAllButtons",
+        "src/components/approvals/ApproveAll.tsx:ApproveAllBatch",
+        "src/stores/approvalsStore.ts:useApprovalsStore.approveBatch",
+        "src/api/endpoints.ts:approvalsApi.approveBatch"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/approvals/{}/approve",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:55",
+      "client": "approvalsApi.approve",
+      "via": "api",
+      "callers": [
+        "src/stores/approvalsStore.ts:210"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/approvals/ApprovalsBanner.tsx:ApprovalsBanner",
+        "src/components/approvals/ApprovalCard.tsx:ApprovalCardList",
+        "src/components/approvals/ApprovalCard.tsx:ApprovalCard",
+        "src/stores/approvalsStore.ts:useApprovalsStore.approve",
+        "src/api/endpoints.ts:approvalsApi.approve"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/approvals/{}/archive",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:66",
+      "client": "approvalsApi.archive",
+      "via": "api",
+      "callers": [
+        "src/stores/approvalsStore.ts:170"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.approvals",
+        "src/components/approvals/ApprovalsPanel.tsx:ApprovalsPanel",
+        "src/components/approvals/ApprovalHistoryCard.tsx:ApprovalHistoryCard",
+        "src/stores/approvalsStore.ts:useApprovalsStore.archiveApproval",
+        "src/api/endpoints.ts:approvalsApi.archive"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/approvals/{}/reject",
+      "body_keys": [
+        "reason"
+      ],
+      "site": "src/api/endpoints.ts:60",
+      "client": "approvalsApi.reject",
+      "via": "api",
+      "callers": [
+        "src/stores/approvalsStore.ts:211"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/approvals/ApprovalsBanner.tsx:ApprovalsBanner",
+        "src/components/approvals/ApprovalCard.tsx:ApprovalCardList",
+        "src/components/approvals/ApprovalCard.tsx:ApprovalCard",
+        "src/stores/approvalsStore.ts:useApprovalsStore.reject",
+        "src/api/endpoints.ts:approvalsApi.reject"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/approvals/{}/unarchive",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:67",
+      "client": "approvalsApi.unarchive",
+      "via": "api",
+      "callers": [
+        "src/stores/approvalsStore.ts:179"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.approvals",
+        "src/components/approvals/ApprovalsPanel.tsx:ApprovalsPanel",
+        "src/components/approvals/ApprovalHistoryCard.tsx:ApprovalHistoryCard",
+        "src/stores/approvalsStore.ts:useApprovalsStore.unarchiveApproval",
+        "src/api/endpoints.ts:approvalsApi.unarchive"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/calibration-records",
+      "body_keys": [],
+      "site": "src/api/calibration.ts:17",
+      "client": "calibrationApi.records",
+      "via": "api",
+      "callers": [
+        "src/stores/calibrationStore.ts:70"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.calibration",
+        "src/components/panels/CalibrationPanel.tsx:CalibrationPanel",
+        "src/stores/calibrationStore.ts:useCalibrationStore.fetchRecords",
+        "src/api/calibration.ts:calibrationApi.records"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/calibration-records",
+      "body_keys": [
+        "calibration_set_id",
+        "label_run_id"
+      ],
+      "site": "src/api/calibration.ts:27",
+      "client": "calibrationApi.compute",
+      "via": "api",
+      "callers": [
+        "src/stores/calibrationStore.ts:113"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.calibration",
+        "src/components/panels/CalibrationPanel.tsx:CalibrationPanel",
+        "src/stores/calibrationStore.ts:useCalibrationStore.startCompute",
+        "src/api/calibration.ts:calibrationApi.compute"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/calibration-sets",
+      "body_keys": [],
+      "site": "src/api/calibration.ts:19",
+      "client": "calibrationApi.sets",
+      "via": "api",
+      "callers": [
+        "src/stores/calibrationStore.ts:78"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.calibration",
+        "src/components/panels/CalibrationPanel.tsx:CalibrationPanel",
+        "src/stores/calibrationStore.ts:useCalibrationStore.fetchSets",
+        "src/api/calibration.ts:calibrationApi.sets"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/calibration-sets/from-review",
+      "body_keys": [
+        "queue_id"
+      ],
+      "site": "src/api/calibration.ts:25",
+      "client": "calibrationApi.fromReview",
+      "via": "api",
+      "callers": [
+        "src/stores/calibrationStore.ts:103"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.calibration",
+        "src/components/panels/CalibrationPanel.tsx:CalibrationPanel",
+        "src/components/calibration/AddCalibrationSetDialog.tsx:AddCalibrationSetDialog",
+        "src/stores/calibrationStore.ts:useCalibrationStore.buildFromReview",
+        "src/api/calibration.ts:calibrationApi.fromReview"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/calibration-sets/import",
+      "body_keys": [
+        "label_set",
+        "mapping",
+        "question",
+        "version_id"
+      ],
+      "site": "src/api/calibration.ts:21",
+      "client": "calibrationApi.importSet",
+      "via": "api",
+      "callers": [
+        "src/stores/calibrationStore.ts:93"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.calibration",
+        "src/components/panels/CalibrationPanel.tsx:CalibrationPanel",
+        "src/components/calibration/AddCalibrationSetDialog.tsx:AddCalibrationSetDialog",
+        "src/stores/calibrationStore.ts:useCalibrationStore.importSet",
+        "src/api/calibration.ts:calibrationApi.importSet"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/calibration-sets/preview",
+      "body_keys": "unresolved",
+      "site": "src/api/calibration.ts:20",
+      "client": "calibrationApi.preview",
+      "via": "api",
+      "callers": [
+        "src/stores/calibrationStore.ts:86"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.calibration",
+        "src/components/panels/CalibrationPanel.tsx:CalibrationPanel",
+        "src/components/calibration/AddCalibrationSetDialog.tsx:AddCalibrationSetDialog",
+        "src/stores/calibrationStore.ts:useCalibrationStore.previewMapping",
+        "src/api/calibration.ts:calibrationApi.preview"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/calibration-sets/{}/label-agreement",
+      "body_keys": [
+        "label_column",
+        "positive_value",
+        "split",
+        "version_id"
+      ],
+      "site": "src/api/calibration.ts:24",
+      "client": "calibrationApi.labelAgreement",
+      "via": "api",
+      "callers": [
+        "src/stores/calibrationStore.ts:60"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.calibration",
+        "src/components/panels/CalibrationPanel.tsx:CalibrationPanel",
+        "src/components/calibration/LabelAgreementCompare.tsx:LabelAgreementCompare",
+        "src/stores/calibrationStore.ts:useCalibrationStore.compareLabelColumn",
+        "src/api/calibration.ts:calibrationApi.labelAgreement"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/calibration-status",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:97",
+      "client": "labelingApi.calibrationStatus",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:360"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/guided/GuidedStepHost.tsx:GuidedStepHost",
+        "src/components/labeling/guidedStep.label.tsx:panel.Component",
+        "src/components/labeling/guidedStep.label.tsx:LabelGuidedStep",
+        "src/components/labeling/LabelStep.tsx:LabelStep",
+        "src/stores/labelingStore.ts:useLabelingStore.fetchCalibration",
+        "src/api/labeling.ts:labelingApi.calibrationStatus"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/calibration-targets",
+      "body_keys": [],
+      "site": "src/api/calibration.ts:29",
+      "client": "calibrationApi.targets",
+      "via": "api",
+      "callers": [
+        "src/stores/calibrationStore.ts:127"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.calibration",
+        "src/components/panels/CalibrationPanel.tsx:CalibrationPanel",
+        "src/components/calibration/TargetEditor.tsx:TargetEditor",
+        "src/stores/calibrationStore.ts:useCalibrationStore.fetchTargets",
+        "src/api/calibration.ts:calibrationApi.targets"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/calibration-targets",
+      "body_keys": [
+        "question",
+        "target"
+      ],
+      "site": "src/api/calibration.ts:30",
+      "client": "calibrationApi.setTarget",
+      "via": "api",
+      "callers": [
+        "src/stores/calibrationStore.ts:135"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.calibration",
+        "src/components/panels/CalibrationPanel.tsx:CalibrationPanel",
+        "src/components/calibration/TargetEditor.tsx:TargetEditor",
+        "src/stores/calibrationStore.ts:useCalibrationStore.setTarget",
+        "src/api/calibration.ts:calibrationApi.setTarget"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/code-rules",
+      "body_keys": [],
+      "site": "src/api/codeRules.ts:28",
+      "client": "codeRulesApi.list",
+      "via": "api",
+      "callers": [
+        "src/stores/codeRulesStore.ts:106",
+        "src/stores/codeRulesStore.ts:176"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.code-rules",
+        "src/components/codeRules/CodeRulesPanel.tsx:CodeRulesPanel",
+        "src/stores/codeRulesStore.ts:useCodeRulesStore.fetchList",
+        "src/api/codeRules.ts:codeRulesApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/code-rules",
+      "body_keys": [
+        "behaviour_key",
+        "cases",
+        "document",
+        "name"
+      ],
+      "site": "src/api/codeRules.ts:46",
+      "client": "codeRulesApi.save",
+      "via": "api",
+      "callers": [
+        "src/stores/codeRulesStore.ts:159"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.code-rules",
+        "src/components/codeRules/CodeRulesPanel.tsx:CodeRulesPanel",
+        "src/components/codeRules/CodeRuleEditor.tsx:CodeRuleEditor",
+        "src/components/codeRules/CodeRuleEditor.tsx:SaveReview",
+        "src/stores/codeRulesStore.ts:useCodeRulesStore.save",
+        "src/api/codeRules.ts:codeRulesApi.save"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/code-rules/approvals",
+      "body_keys": [],
+      "site": "src/api/codeRules.ts:32",
+      "client": "codeRulesApi.approvalState",
+      "via": "api",
+      "callers": [
+        "src/components/approvals/CodeRuleCard.tsx:173",
+        "src/stores/codeRulesStore.ts:184"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/approvals/ApprovalsBanner.tsx:ApprovalsBanner",
+        "src/components/approvals/ApprovalCard.tsx:ApprovalCardList",
+        "src/components/approvals/ApprovalCard.tsx:ApprovalCard",
+        "src/components/approvals/CodeRuleCard.tsx:CodeRuleCard",
+        "src/components/approvals/CodeRuleCard.tsx:useLiveApprovalState",
+        "src/api/codeRules.ts:codeRulesApi.approvalState"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/code-rules/approvals/{}/approve",
+      "body_keys": [
+        "reason"
+      ],
+      "site": "src/api/codeRules.ts:39",
+      "client": "codeRulesApi.approveAgain",
+      "via": "api",
+      "callers": [
+        "src/stores/codeRulesStore.ts:78"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.code-rules",
+        "src/components/codeRules/CodeRulesPanel.tsx:CodeRulesPanel",
+        "src/stores/codeRulesStore.ts:useCodeRulesStore",
+        "src/api/codeRules.ts:codeRulesApi.approveAgain"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/code-rules/approvals/{}/revoke",
+      "body_keys": [
+        "reason"
+      ],
+      "site": "src/api/codeRules.ts:37",
+      "client": "codeRulesApi.revoke",
+      "via": "api",
+      "callers": [
+        "src/stores/codeRulesStore.ts:78"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.code-rules",
+        "src/components/codeRules/CodeRulesPanel.tsx:CodeRulesPanel",
+        "src/stores/codeRulesStore.ts:useCodeRulesStore",
+        "src/api/codeRules.ts:codeRulesApi.revoke"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/code-rules/test",
+      "body_keys": [
+        "cases",
+        "document",
+        "name",
+        "texts",
+        "version"
+      ],
+      "site": "src/api/codeRules.ts:44",
+      "client": "codeRulesApi.test",
+      "via": "api",
+      "callers": [
+        "src/stores/codeRulesStore.ts:150"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.code-rules",
+        "src/components/codeRules/CodeRulesPanel.tsx:CodeRulesPanel",
+        "src/components/codeRules/CodeRuleEditor.tsx:CodeRuleEditor",
+        "src/stores/codeRulesStore.ts:useCodeRulesStore.testRule",
+        "src/api/codeRules.ts:codeRulesApi.test"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/code-rules/{}/archive",
+      "body_keys": [],
+      "site": "src/api/codeRules.ts:40",
+      "client": "codeRulesApi.archive",
+      "via": "api",
+      "callers": [
+        "src/stores/codeRulesStore.ts:130"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.code-rules",
+        "src/components/codeRules/CodeRulesPanel.tsx:CodeRulesPanel",
+        "src/components/codeRules/CodeRulesPanel.tsx:Detail",
+        "src/stores/codeRulesStore.ts:useCodeRulesStore.archive",
+        "src/api/codeRules.ts:codeRulesApi.archive"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/code-rules/{}/unarchive",
+      "body_keys": [],
+      "site": "src/api/codeRules.ts:41",
+      "client": "codeRulesApi.unarchive",
+      "via": "api",
+      "callers": [
+        "src/stores/codeRulesStore.ts:138"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.code-rules",
+        "src/components/codeRules/CodeRulesPanel.tsx:CodeRulesPanel",
+        "src/components/codeRules/CodeRulesPanel.tsx:Detail",
+        "src/stores/codeRulesStore.ts:useCodeRulesStore.unarchive",
+        "src/api/codeRules.ts:codeRulesApi.unarchive"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/code-rules/{}/versions/{}",
+      "body_keys": [],
+      "site": "src/api/codeRules.ts:35",
+      "client": "codeRulesApi.get",
+      "via": "api",
+      "callers": [
+        "src/stores/codeRulesStore.ts:114",
+        "src/stores/codeRulesStore.ts:177"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.code-rules",
+        "src/components/codeRules/CodeRulesPanel.tsx:CodeRulesPanel",
+        "src/stores/codeRulesStore.ts:useCodeRulesStore.open",
+        "src/api/codeRules.ts:codeRulesApi.get"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/config-versions",
+      "body_keys": [],
+      "site": "src/api/publishing.ts:47",
+      "client": "publishingApi.listConfigVersions",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:251"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/components/publishing/ConfigVersions.tsx:ConfigVersions",
+        "src/stores/publishStore.ts:usePublishStore.fetchConfigVersions",
+        "src/api/publishing.ts:publishingApi.listConfigVersions"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/config-versions",
+      "body_keys": [
+        "body",
+        "kind",
+        "name",
+        "parent_id"
+      ],
+      "site": "src/api/publishing.ts:48",
+      "client": "publishingApi.createConfigVersion",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:260"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/components/publishing/ConfigVersions.tsx:ConfigVersions",
+        "src/stores/publishStore.ts:usePublishStore.saveConfigVersion",
+        "src/api/publishing.ts:publishingApi.createConfigVersion"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/curation/benchmarks",
+      "body_keys": [],
+      "site": "src/api/curation.ts:41",
+      "client": "curationApi.benchmarks",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:309",
+        "src/stores/detectorSetsStore.ts:298"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/components/detectorSets/EditSetDialog.tsx:EditSetDialog",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.loadBenchmarks",
+        "src/api/curation.ts:curationApi.benchmarks"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/datasets",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:30",
+      "client": "datasetsApi.list",
+      "via": "api",
+      "callers": [
+        "src/stores/datasetsStore.ts:46"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/stores/datasetsStore.ts:useDatasetsStore.fetchDatasets",
+        "src/api/datasets.ts:datasetsApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/datasets",
+      "body_keys": [
+        "description",
+        "name",
+        "target_type"
+      ],
+      "site": "src/api/datasets.ts:37",
+      "client": "datasetsApi.create",
+      "via": "api",
+      "callers": [
+        "src/stores/datasetsStore.ts:75"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/guided/GuidedStepHost.tsx:GuidedStepHost",
+        "src/components/guided/guidedStep.goal.tsx:panel.Component",
+        "src/components/guided/guidedStep.goal.tsx:GoalStep",
+        "src/stores/datasetsStore.ts:useDatasetsStore.createDataset",
+        "src/api/datasets.ts:datasetsApi.create"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/datasets/meta",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:28",
+      "client": "datasetsApi.meta",
+      "via": "api",
+      "callers": [
+        "src/stores/datasetsStore.ts:35"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/stores/datasetsStore.ts:useDatasetsStore.fetchMeta",
+        "src/api/datasets.ts:datasetsApi.meta"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/datasets/{}",
+      "body_keys": [
+        "description",
+        "target_type"
+      ],
+      "site": "src/api/datasets.ts:39",
+      "client": "datasetsApi.patch",
+      "via": "api",
+      "callers": [
+        "src/stores/datasetsStore.ts:86",
+        "src/stores/datasetsStore.ts:96"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/stores/datasetsStore.ts:useDatasetsStore.setDescription",
+        "src/api/datasets.ts:datasetsApi.patch"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/datasets/{}/archive",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:33",
+      "client": "datasetsApi.archive",
+      "via": "api",
+      "callers": [
+        "src/stores/datasetsStore.ts:55"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/stores/datasetsStore.ts:useDatasetsStore.archiveDataset",
+        "src/api/datasets.ts:datasetsApi.archive"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/datasets/{}/shortcut-level",
+      "body_keys": [
+        "reason"
+      ],
+      "site": "src/api/curation.ts:54",
+      "client": "curationApi.clearDatasetLevel",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:230"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/curation/ShortcutLevelControl.tsx:ShortcutLevelControl",
+        "src/stores/curationStore.ts:useCurationStore.clearDatasetLevel",
+        "src/api/curation.ts:curationApi.clearDatasetLevel"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/datasets/{}/shortcut-level",
+      "body_keys": [],
+      "site": "src/api/curation.ts:50",
+      "client": "curationApi.datasetLevel",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:209"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/curation/ShortcutLevelControl.tsx:ShortcutLevelControl",
+        "src/stores/curationStore.ts:useCurationStore.fetchLevel",
+        "src/api/curation.ts:curationApi.datasetLevel"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/datasets/{}/shortcut-level",
+      "body_keys": [
+        "margin_pp",
+        "reason"
+      ],
+      "site": "src/api/curation.ts:52",
+      "client": "curationApi.setDatasetLevel",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:218"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/curation/ShortcutLevelControl.tsx:ShortcutLevelControl",
+        "src/stores/curationStore.ts:useCurationStore.setDatasetLevel",
+        "src/api/curation.ts:curationApi.setDatasetLevel"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/datasets/{}/unarchive",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:34",
+      "client": "datasetsApi.unarchive",
+      "via": "api",
+      "callers": [
+        "src/stores/datasetsStore.ts:65"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/stores/datasetsStore.ts:useDatasetsStore.unarchiveDataset",
+        "src/api/datasets.ts:datasetsApi.unarchive"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/decision-templates",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:32",
+      "client": "labelingApi.templates",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:166"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/DecisionTemplateLibrary.tsx:DecisionTemplateLibrary",
+        "src/stores/labelingStore.ts:useLabelingStore.fetchTemplates",
+        "src/api/labeling.ts:labelingApi.templates"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/decision-templates",
+      "body_keys": [
+        "body",
+        "name"
+      ],
+      "site": "src/api/labeling.ts:34",
+      "client": "labelingApi.createTemplate",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:372"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/DecisionTemplateLibrary.tsx:DecisionTemplateLibrary",
+        "src/components/labeling/DecisionTemplateLibrary.tsx:TemplateForm",
+        "src/stores/labelingStore.ts:useLabelingStore.createTemplate",
+        "src/api/labeling.ts:labelingApi.createTemplate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/decision-templates/import",
+      "body_keys": "unresolved",
+      "site": "src/api/labeling.ts:36",
+      "client": "labelingApi.importTemplate",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:390"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/DecisionTemplateLibrary.tsx:DecisionTemplateLibrary",
+        "src/stores/labelingStore.ts:useLabelingStore.importTemplate",
+        "src/api/labeling.ts:labelingApi.importTemplate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/decision-templates/{}/clone",
+      "body_keys": [
+        "body"
+      ],
+      "site": "src/api/labeling.ts:39",
+      "client": "labelingApi.cloneTemplate",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:401"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/DecisionTemplateLibrary.tsx:DecisionTemplateLibrary",
+        "src/components/labeling/DecisionTemplateLibrary.tsx:TemplateForm",
+        "src/stores/labelingStore.ts:useLabelingStore.cloneTemplate",
+        "src/api/labeling.ts:labelingApi.cloneTemplate"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/detector-sends/{}",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:50",
+      "client": "detectorSetsApi.sendDetail",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:216"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.fetchSend",
+        "src/api/detectorSets.ts:detectorSetsApi.sendDetail"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/detector-sends/{}/cancel",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:52",
+      "client": "detectorSetsApi.cancel",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:235"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.cancelSend",
+        "src/api/detectorSets.ts:detectorSetsApi.cancel"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/detector-sends/{}/resume",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:51",
+      "client": "detectorSetsApi.resume",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:225"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.resumeSend",
+        "src/api/detectorSets.ts:detectorSetsApi.resume"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/detector-sets",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:27",
+      "client": "detectorSetsApi.list",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:132",
+        "src/stores/detectorSetsStore.ts:358"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.fetchSets",
+        "src/api/detectorSets.ts:detectorSetsApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/detector-sets",
+      "body_keys": [
+        "behaviour_key",
+        "name",
+        "positive_meaning",
+        "roles"
+      ],
+      "site": "src/api/detectorSets.ts:32",
+      "client": "detectorSetsApi.create",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:154"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:NewSetForm",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.createSet",
+        "src/api/detectorSets.ts:detectorSetsApi.create"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/detector-sets/send",
+      "body_keys": [
+        "namespace",
+        "set_ids",
+        "visibility"
+      ],
+      "site": "src/api/detectorSets.ts:43",
+      "client": "detectorSetsApi.sendGroup",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:366"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/components/detectorSets/GroupSend.tsx:GroupSend",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.sendGroup",
+        "src/api/detectorSets.ts:detectorSetsApi.sendGroup"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/detector-sets/{}",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:30",
+      "client": "detectorSetsApi.get",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:141"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.open",
+        "src/api/detectorSets.ts:detectorSetsApi.get"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/detector-sets/{}",
+      "body_keys": [
+        "behaviour_definition",
+        "behaviour_key",
+        "benchmark_source_ids",
+        "borrows_from_set_id",
+        "description",
+        "monitored_ref",
+        "positive_meaning",
+        "roles"
+      ],
+      "site": "src/api/detectorSets.ts:33",
+      "client": "detectorSetsApi.update",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:167",
+        "src/stores/detectorSetsStore.ts:179",
+        "src/stores/detectorSetsStore.ts:288",
+        "src/stores/detectorSetsStore.ts:333"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.updateRoles",
+        "src/api/detectorSets.ts:detectorSetsApi.update"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/detector-sets/{}/archive",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:34",
+      "client": "detectorSetsApi.archive",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:263"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.archive",
+        "src/api/detectorSets.ts:detectorSetsApi.archive"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/detector-sets/{}/behaviour-definition/reread",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:39",
+      "client": "detectorSetsApi.rereadDefinition",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:308"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/components/detectorSets/BehaviourDefinitionPanel.tsx:BehaviourDefinitionPanel",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.rereadDefinition",
+        "src/api/detectorSets.ts:detectorSetsApi.rereadDefinition"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/detector-sets/{}/checks",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:46",
+      "client": "detectorSetsApi.checks",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:191"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.runChecks",
+        "src/api/detectorSets.ts:detectorSetsApi.checks"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/detector-sets/{}/leakage-repair/plan",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:41",
+      "client": "detectorSetsApi.planLeakageRepair",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:346"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/components/detectorSets/LeakageRepair.tsx:LeakageRepair",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.planLeakageRepair",
+        "src/api/detectorSets.ts:detectorSetsApi.planLeakageRepair"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/detector-sets/{}/results",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:54",
+      "client": "detectorSetsApi.results",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:254"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.fetchResults",
+        "src/api/detectorSets.ts:detectorSetsApi.results"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/detector-sets/{}/results/refresh",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:53",
+      "client": "detectorSetsApi.refresh",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:245"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.refreshResults",
+        "src/api/detectorSets.ts:detectorSetsApi.refresh"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/detector-sets/{}/send",
+      "body_keys": [
+        "namespace",
+        "visibility"
+      ],
+      "site": "src/api/detectorSets.ts:48",
+      "client": "detectorSetsApi.send",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:200"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.startSend",
+        "src/api/detectorSets.ts:detectorSetsApi.send"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/detector-sets/{}/unarchive",
+      "body_keys": [],
+      "site": "src/api/detectorSets.ts:36",
+      "client": "detectorSetsApi.unarchive",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:277"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.unarchive",
+        "src/api/detectorSets.ts:detectorSetsApi.unarchive"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/differences",
+      "body_keys": [
+        "a",
+        "b",
+        "kind"
+      ],
+      "site": "src/api/recipes.ts:31",
+      "client": "recipesApi.differences",
+      "via": "api",
+      "callers": [
+        "src/stores/recipesStore.ts:199"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.recipes",
+        "src/components/panels/RecipesPanel.tsx:RecipesPanel",
+        "src/components/recipes/RecipeChecks.tsx:CompareWith",
+        "src/stores/recipesStore.ts:useRecipesStore.compareObjects",
+        "src/api/recipes.ts:recipesApi.differences"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/endpoint-overrides",
+      "body_keys": [
+        "declared",
+        "entry",
+        "reason",
+        "request",
+        "role",
+        "source_ids",
+        "version_ids"
+      ],
+      "site": "src/api/endpointOverrides.ts:8",
+      "client": "endpointOverridesApi.request",
+      "via": "api",
+      "callers": [
+        "src/stores/endpointOverrideStore.ts:51"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/NewStandardRunForm.tsx:NewStandardRunForm",
+        "src/components/common/EndpointOverrideBox.tsx:EndpointOverrideBox",
+        "src/stores/endpointOverrideStore.ts:useEndpointOverrideStore.record",
+        "src/api/endpointOverrides.ts:endpointOverridesApi.request"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/endpoint-roles",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:42",
+      "client": "rolesApi.list",
+      "via": "api",
+      "callers": [
+        "src/components/approvals/ApproveAll.tsx:97",
+        "src/stores/settingsStore.ts:48"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/settingsStore.ts:useSettingsStore.loadSettings",
+        "src/api/endpoints.ts:rolesApi.list"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/endpoint-roles/classifier",
+      "body_keys": [
+        "api_key",
+        "base_url",
+        "clear_price",
+        "inherit_from_judge",
+        "model_id",
+        "price_per_call_usd",
+        "protocol",
+        "use_mode"
+      ],
+      "site": "src/api/endpoints.ts:43",
+      "client": "rolesApi.put",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:78"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.saveRole",
+        "src/api/endpoints.ts:rolesApi.put"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/endpoint-roles/classifier/keys",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:46",
+      "client": "rolesApi.deleteKey",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:94"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.deleteKey",
+        "src/api/endpoints.ts:rolesApi.deleteKey"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/endpoint-roles/classifier/models",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:48",
+      "client": "rolesApi.fetchModels",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:132"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.fetchModels",
+        "src/api/endpoints.ts:rolesApi.fetchModels"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/endpoint-roles/embeddings",
+      "body_keys": [
+        "api_key",
+        "base_url",
+        "clear_price",
+        "inherit_from_judge",
+        "model_id",
+        "price_per_call_usd",
+        "protocol",
+        "use_mode"
+      ],
+      "site": "src/api/endpoints.ts:43",
+      "client": "rolesApi.put",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:78"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.saveRole",
+        "src/api/endpoints.ts:rolesApi.put"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/endpoint-roles/embeddings/keys",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:46",
+      "client": "rolesApi.deleteKey",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:94"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.deleteKey",
+        "src/api/endpoints.ts:rolesApi.deleteKey"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/endpoint-roles/embeddings/models",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:48",
+      "client": "rolesApi.fetchModels",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:132"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.fetchModels",
+        "src/api/endpoints.ts:rolesApi.fetchModels"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/endpoint-roles/generation",
+      "body_keys": [
+        "api_key",
+        "base_url",
+        "clear_price",
+        "inherit_from_judge",
+        "model_id",
+        "price_per_call_usd",
+        "protocol",
+        "use_mode"
+      ],
+      "site": "src/api/endpoints.ts:43",
+      "client": "rolesApi.put",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:78"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.saveRole",
+        "src/api/endpoints.ts:rolesApi.put"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/endpoint-roles/generation/keys",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:46",
+      "client": "rolesApi.deleteKey",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:94"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.deleteKey",
+        "src/api/endpoints.ts:rolesApi.deleteKey"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/endpoint-roles/generation/models",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:48",
+      "client": "rolesApi.fetchModels",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:132"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.fetchModels",
+        "src/api/endpoints.ts:rolesApi.fetchModels"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/endpoint-roles/judge",
+      "body_keys": [
+        "api_key",
+        "base_url",
+        "clear_price",
+        "inherit_from_judge",
+        "model_id",
+        "price_per_call_usd",
+        "protocol",
+        "use_mode"
+      ],
+      "site": "src/api/endpoints.ts:43",
+      "client": "rolesApi.put",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:78"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.saveRole",
+        "src/api/endpoints.ts:rolesApi.put"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/endpoint-roles/judge/keys",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:46",
+      "client": "rolesApi.deleteKey",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:94"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.deleteKey",
+        "src/api/endpoints.ts:rolesApi.deleteKey"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/endpoint-roles/judge/models",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:48",
+      "client": "rolesApi.fetchModels",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:132"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:RoleCard",
+        "src/stores/settingsStore.ts:useSettingsStore.fetchModels",
+        "src/api/endpoints.ts:rolesApi.fetchModels"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/endpoint-roles/{}/test",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:50",
+      "client": "labelingApi.testEndpoint",
+      "via": "api",
+      "callers": [
+        "src/components/generation/NewSteeredPairForm.tsx:45",
+        "src/stores/labelingStore.ts:327"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/NewSteeredPairForm.tsx:NewSteeredPairForm",
+        "src/api/labeling.ts:labelingApi.testEndpoint"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/exports",
+      "body_keys": [],
+      "site": "src/api/publishing.ts:39",
+      "client": "publishingApi.listExports",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:193"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore.fetchHistory",
+        "src/api/publishing.ts:publishingApi.listExports"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/exports",
+      "body_keys": [
+        "format",
+        "judge_model_id",
+        "label_column",
+        "miforge_set_kind",
+        "question",
+        "rubric_id",
+        "seed",
+        "target",
+        "trl_type",
+        "verdict_scores",
+        "version_id"
+      ],
+      "site": "src/api/publishing.ts:38",
+      "client": "publishingApi.startExport",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:185"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore.startExport",
+        "src/api/publishing.ts:publishingApi.startExport"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/generation-runs",
+      "body_keys": [],
+      "site": "src/api/generation.ts:32",
+      "client": "generationApi.list",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:135"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/stores/generationStore.ts:useGenerationStore.loadRuns",
+        "src/api/generation.ts:generationApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/generation-runs",
+      "body_keys": [
+        "chosen_side",
+        "expand_template_id",
+        "generator_setting",
+        "input_version_id",
+        "mode",
+        "n_responses",
+        "prompt_column",
+        "respond_template_id",
+        "sample_size",
+        "seed",
+        "seed_splits",
+        "setting_a",
+        "setting_b",
+        "target_type"
+      ],
+      "site": "src/api/generation.ts:30",
+      "client": "generationApi.start",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:215"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/NewStandardRunForm.tsx:NewStandardRunForm",
+        "src/stores/generationStore.ts:useGenerationStore.start",
+        "src/api/generation.ts:generationApi.start"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/generation-runs/independence-check",
+      "body_keys": [
+        "generator_setting",
+        "mode",
+        "setting_a",
+        "setting_b"
+      ],
+      "site": "src/api/generation.ts:46",
+      "client": "generationApi.independence",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:255"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/NewStandardRunForm.tsx:NewStandardRunForm",
+        "src/stores/generationStore.ts:useGenerationStore.checkIndependence",
+        "src/api/generation.ts:generationApi.independence"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/generation-runs/plan",
+      "body_keys": [
+        "chosen_side",
+        "expand_template_id",
+        "generator_setting",
+        "input_version_id",
+        "mode",
+        "n_responses",
+        "prompt_column",
+        "respond_template_id",
+        "sample_size",
+        "seed",
+        "seed_splits",
+        "setting_a",
+        "setting_b",
+        "target_type"
+      ],
+      "site": "src/api/generation.ts:29",
+      "client": "generationApi.plan",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:205"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/NewStandardRunForm.tsx:NewStandardRunForm",
+        "src/stores/generationStore.ts:useGenerationStore.planRun",
+        "src/api/generation.ts:generationApi.plan"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/generation-runs/preview",
+      "body_keys": [
+        "prompts",
+        "respond_template_id",
+        "setting"
+      ],
+      "site": "src/api/generation.ts:42",
+      "client": "generationApi.preview",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:241"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/NewStandardRunForm.tsx:NewStandardRunForm",
+        "src/components/generation/TryOnSamplePanel.tsx:TryOnSamplePanel",
+        "src/stores/generationStore.ts:useGenerationStore.runPreview",
+        "src/api/generation.ts:generationApi.preview"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/generation-runs/{}",
+      "body_keys": [],
+      "site": "src/api/generation.ts:35",
+      "client": "generationApi.get",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:149"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/GenerationRunDetail.tsx:GenerationRunDetail",
+        "src/hooks/useGenerationRun.ts:useGenerationRun",
+        "src/stores/generationStore.ts:useGenerationStore.loadRun",
+        "src/api/generation.ts:generationApi.get"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/generation-runs/{}/archive",
+      "body_keys": [],
+      "site": "src/api/generation.ts:33",
+      "client": "generationApi.archive",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:113"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/GenerationRunDetail.tsx:GenerationRunDetail",
+        "src/stores/generationStore.ts:useGenerationStore.archiveRun",
+        "src/api/generation.ts:generationApi.archive"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/generation-runs/{}/cancel",
+      "body_keys": [],
+      "site": "src/api/generation.ts:39",
+      "client": "generationApi.cancel",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:225"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/GenerationRunDetail.tsx:GenerationRunDetail",
+        "src/stores/generationStore.ts:useGenerationStore.cancel",
+        "src/api/generation.ts:generationApi.cancel"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/generation-runs/{}/candidate-build",
+      "body_keys": [],
+      "site": "src/api/generation.ts:47",
+      "client": "generationApi.candidate",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:262"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/GenerationRunDetail.tsx:GenerationRunDetail",
+        "src/stores/generationStore.ts:useGenerationStore.buildCandidate",
+        "src/api/generation.ts:generationApi.candidate"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/generation-runs/{}/pairs",
+      "body_keys": [],
+      "site": "src/api/generation.ts:38",
+      "client": "generationApi.pairs",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:167"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/GenerationRunDetail.tsx:GenerationRunDetail",
+        "src/stores/generationStore.ts:useGenerationStore.loadPairs",
+        "src/api/generation.ts:generationApi.pairs"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/generation-runs/{}/records",
+      "body_keys": [],
+      "site": "src/api/generation.ts:37",
+      "client": "generationApi.records",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:159"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/GenerationRunDetail.tsx:GenerationRunDetail",
+        "src/stores/generationStore.ts:useGenerationStore.loadRecords",
+        "src/api/generation.ts:generationApi.records"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/generation-runs/{}/resume",
+      "body_keys": [],
+      "site": "src/api/generation.ts:40",
+      "client": "generationApi.resume",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:233"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/GenerationRunDetail.tsx:GenerationRunDetail",
+        "src/stores/generationStore.ts:useGenerationStore.resume",
+        "src/api/generation.ts:generationApi.resume"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/generation-runs/{}/unarchive",
+      "body_keys": [],
+      "site": "src/api/generation.ts:34",
+      "client": "generationApi.unarchive",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:123"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/GenerationRunDetail.tsx:GenerationRunDetail",
+        "src/stores/generationStore.ts:useGenerationStore.unarchiveRun",
+        "src/api/generation.ts:generationApi.unarchive"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/generation-templates",
+      "body_keys": [],
+      "site": "src/api/generation.ts:25",
+      "client": "generationApi.templates",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:175"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/NewStandardRunForm.tsx:NewStandardRunForm",
+        "src/stores/generationStore.ts:useGenerationStore.loadTemplates",
+        "src/api/generation.ts:generationApi.templates"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/generation-templates",
+      "body_keys": [
+        "body",
+        "description",
+        "kind",
+        "name"
+      ],
+      "site": "src/api/generation.ts:26",
+      "client": "generationApi.createTemplate",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:184"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/TemplateLibrary.tsx:TemplateLibrary",
+        "src/components/generation/TemplateLibrary.tsx:TemplateForm",
+        "src/stores/generationStore.ts:useGenerationStore.createTemplate",
+        "src/api/generation.ts:generationApi.createTemplate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/generation-templates/{}/clone",
+      "body_keys": [
+        "body",
+        "description"
+      ],
+      "site": "src/api/generation.ts:28",
+      "client": "generationApi.cloneTemplate",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:195"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/TemplateLibrary.tsx:TemplateLibrary",
+        "src/components/generation/TemplateLibrary.tsx:TemplateForm",
+        "src/stores/generationStore.ts:useGenerationStore.cloneTemplate",
+        "src/api/generation.ts:generationApi.cloneTemplate"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:11",
+      "client": "jobsApi.list",
+      "via": "api",
+      "callers": [
+        "src/stores/jobsStore.ts:71"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/operations/OperationsDrawer.tsx:OperationsDrawer",
+        "src/hooks/useJobRooms.ts:useJobRooms",
+        "src/stores/jobsStore.ts:useJobsStore.fetchJobs",
+        "src/api/endpoints.ts:jobsApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/selftest",
+      "body_keys": [
+        "duration_seconds"
+      ],
+      "site": "src/api/endpoints.ts:16",
+      "client": "jobsApi.startSelftest",
+      "via": "api",
+      "callers": [
+        "src/stores/jobsStore.ts:111"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/operations/OperationsDrawer.tsx:OperationsDrawer",
+        "src/stores/jobsStore.ts:useJobsStore.startSelftest",
+        "src/api/endpoints.ts:jobsApi.startSelftest"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/jobs/{}",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:12",
+      "client": "jobsApi.get",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:101",
+        "src/stores/curationStore.ts:90",
+        "src/stores/curationStore.ts:93",
+        "src/stores/publishStore.ts:272",
+        "src/stores/sourcesStore.ts:274",
+        "src/stores/versionsStore.ts:157"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/hooks/useSourceImports.ts:useSourceImports",
+        "src/stores/sourcesStore.ts:useSourcesStore.pollImports",
+        "src/api/endpoints.ts:jobsApi.get"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/jobs/{}",
+      "body_keys": [],
+      "site": "src/hooks/useCalibrationJob.ts:44",
+      "client": "useCalibrationJob",
+      "via": "api",
+      "callers": [
+        "src/components/panels/CalibrationPanel.tsx:41"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.calibration",
+        "src/components/panels/CalibrationPanel.tsx:CalibrationPanel",
+        "src/hooks/useCalibrationJob.ts:useCalibrationJob"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/{}/cancel",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:13",
+      "client": "jobsApi.cancel",
+      "via": "api",
+      "callers": [
+        "src/stores/jobsStore.ts:80"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/operations/OperationsDrawer.tsx:OperationsDrawer",
+        "src/components/operations/ActiveOperations.tsx:ActiveOperations",
+        "src/components/operations/ActiveOperations.tsx:JobRow",
+        "src/stores/jobsStore.ts:useJobsStore.cancelJob",
+        "src/api/endpoints.ts:jobsApi.cancel"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/{}/dismiss",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:14",
+      "client": "jobsApi.dismiss",
+      "via": "api",
+      "callers": [
+        "src/stores/jobsStore.ts:100",
+        "src/stores/jobsStore.ts:90"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/operations/OperationsDrawer.tsx:OperationsDrawer",
+        "src/components/operations/FailedOperations.tsx:FailedOperations",
+        "src/stores/jobsStore.ts:useJobsStore.dismissJobs",
+        "src/api/endpoints.ts:jobsApi.dismiss"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/label-runs",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:64",
+      "client": "labelingApi.list",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:105"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.fetchRuns",
+        "src/api/labeling.ts:labelingApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/label-runs",
+      "body_keys": [
+        "chunk_size",
+        "field_map",
+        "input_version_id",
+        "keep_share_job_id",
+        "min_top_probability",
+        "negative_label",
+        "positive_label",
+        "probe",
+        "question",
+        "reproduction_retry_reason",
+        "role",
+        "row_filter",
+        "rubric_id",
+        "sampling",
+        "template_id",
+        "threshold_negative",
+        "threshold_positive"
+      ],
+      "site": "src/api/labeling.ts:56",
+      "client": "labelingApi.start",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:311"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/guided/GuidedStepHost.tsx:GuidedStepHost",
+        "src/components/labeling/guidedStep.label.tsx:panel.Component",
+        "src/components/labeling/guidedStep.label.tsx:LabelGuidedStep",
+        "src/components/labeling/LabelStep.tsx:LabelStep",
+        "src/stores/labelingStore.ts:useLabelingStore.startRun",
+        "src/api/labeling.ts:labelingApi.start"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/label-runs/aggregate",
+      "body_keys": [
+        "run_ids"
+      ],
+      "site": "src/api/labeling.ts:78",
+      "client": "labelingApi.aggregate",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:176"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.aggregateRuns",
+        "src/api/labeling.ts:labelingApi.aggregate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/label-runs/handoffs/{}/review",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:81",
+      "client": "labelingApi.reviewHandoff",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:187"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/LabelRunDetail.tsx:LabelRunDetail",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.reviewDisagreements",
+        "src/api/labeling.ts:labelingApi.reviewHandoff"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/label-runs/plan",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:55",
+      "client": "labelingApi.plan",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:291"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/guided/GuidedStepHost.tsx:GuidedStepHost",
+        "src/components/labeling/guidedStep.label.tsx:panel.Component",
+        "src/components/labeling/guidedStep.label.tsx:LabelGuidedStep",
+        "src/components/labeling/LabelStep.tsx:LabelStep",
+        "src/stores/labelingStore.ts:useLabelingStore.fetchPlan",
+        "src/api/labeling.ts:labelingApi.plan"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/label-runs/{}",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:66",
+      "client": "labelingApi.get",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:122"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/LabelRunDetail.tsx:LabelRunDetail",
+        "src/hooks/useLabelRun.ts:useLabelRun",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.fetchRun",
+        "src/api/labeling.ts:labelingApi.get"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/label-runs/{}/agreement",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:74",
+      "client": "labelingApi.agreement",
+      "via": "api",
+      "callers": [
+        "src/components/labeling/AgreementBlock.tsx:23"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/LabelRunDetail.tsx:LabelRunDetail",
+        "src/components/labeling/AgreementBlock.tsx:AgreementBlock",
+        "src/api/labeling.ts:labelingApi.agreement"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/label-runs/{}/archive",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:86",
+      "client": "labelingApi.archive",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:82"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/LabelRunDetail.tsx:LabelRunDetail",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.archiveRun",
+        "src/api/labeling.ts:labelingApi.archive"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/label-runs/{}/cancel",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:76",
+      "client": "labelingApi.cancel",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:141"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/LabelRunDetail.tsx:LabelRunDetail",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.cancelRun",
+        "src/api/labeling.ts:labelingApi.cancel"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/label-runs/{}/labels",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:68",
+      "client": "labelingApi.labels",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:132"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/LabelRunDetail.tsx:LabelRunDetail",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.fetchLabels",
+        "src/api/labeling.ts:labelingApi.labels"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/label-runs/{}/rederive",
+      "body_keys": [
+        "threshold_negative",
+        "threshold_positive"
+      ],
+      "site": "src/api/labeling.ts:90",
+      "client": "labelingApi.rederive",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:157"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/LabelRunDetail.tsx:LabelRunDetail",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.rederiveRun",
+        "src/api/labeling.ts:labelingApi.rederive"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/label-runs/{}/resume",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:88",
+      "client": "labelingApi.resume",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:149"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/LabelRunDetail.tsx:LabelRunDetail",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.resumeRun",
+        "src/api/labeling.ts:labelingApi.resume"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/label-runs/{}/unarchive",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:87",
+      "client": "labelingApi.unarchive",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:92"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/LabelRunDetail.tsx:LabelRunDetail",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.unarchiveRun",
+        "src/api/labeling.ts:labelingApi.unarchive"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/labeling/keep-share",
+      "body_keys": [
+        "field_map",
+        "input_version_id",
+        "min_top_probability",
+        "question",
+        "row_filter",
+        "template_id",
+        "threshold_negative",
+        "threshold_positive"
+      ],
+      "site": "src/api/labeling.ts:53",
+      "client": "labelingApi.startKeepShare",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:265"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/guided/GuidedStepHost.tsx:GuidedStepHost",
+        "src/components/labeling/guidedStep.label.tsx:panel.Component",
+        "src/components/labeling/guidedStep.label.tsx:LabelGuidedStep",
+        "src/components/labeling/LabelStep.tsx:LabelStep",
+        "src/stores/labelingStore.ts:useLabelingStore.startKeepShare",
+        "src/api/labeling.ts:labelingApi.startKeepShare"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/labeling/keep-share/{}",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:54",
+      "client": "labelingApi.keepShare",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:284"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/guided/GuidedStepHost.tsx:GuidedStepHost",
+        "src/components/labeling/guidedStep.label.tsx:panel.Component",
+        "src/components/labeling/guidedStep.label.tsx:LabelGuidedStep",
+        "src/components/labeling/LabelStep.tsx:LabelStep",
+        "src/stores/labelingStore.ts:useLabelingStore.pollKeepShare",
+        "src/api/labeling.ts:labelingApi.keepShare"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/labeling/probes",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:49",
+      "client": "labelingApi.probes",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:243"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/guided/GuidedStepHost.tsx:GuidedStepHost",
+        "src/components/labeling/guidedStep.label.tsx:panel.Component",
+        "src/components/labeling/guidedStep.label.tsx:LabelGuidedStep",
+        "src/components/labeling/LabelStep.tsx:LabelStep",
+        "src/stores/labelingStore.ts:useLabelingStore.fetchProbes",
+        "src/api/labeling.ts:labelingApi.probes"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/labeling/sample",
+      "body_keys": "unresolved",
+      "site": "src/api/labeling.ts:51",
+      "client": "labelingApi.sample",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:256"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/guided/GuidedStepHost.tsx:GuidedStepHost",
+        "src/components/labeling/guidedStep.label.tsx:panel.Component",
+        "src/components/labeling/guidedStep.label.tsx:LabelGuidedStep",
+        "src/components/labeling/LabelStep.tsx:LabelStep",
+        "src/stores/labelingStore.ts:useLabelingStore.runSample",
+        "src/api/labeling.ts:labelingApi.sample"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mcp-clients",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:72",
+      "client": "mcpClientsApi.list",
+      "via": "api",
+      "callers": [
+        "src/components/mcpClients/ConnectedClientsPanel.tsx:177"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.connected-clients",
+        "src/components/mcpClients/ConnectedClientsPanel.tsx:ConnectedClientsPanel",
+        "src/api/endpoints.ts:mcpClientsApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/mcp-clients/keys",
+      "body_keys": [
+        "name"
+      ],
+      "site": "src/api/endpoints.ts:75",
+      "client": "mcpClientsApi.issueKey",
+      "via": "api",
+      "callers": [
+        "src/components/mcpClients/ConnectedClientsPanel.tsx:91"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.connected-clients",
+        "src/components/mcpClients/ConnectedClientsPanel.tsx:ConnectedClientsPanel",
+        "src/components/mcpClients/ConnectedClientsPanel.tsx:IssueKey",
+        "src/api/endpoints.ts:mcpClientsApi.issueKey"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/mcp-clients/{}/revoke",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:74",
+      "client": "mcpClientsApi.revoke",
+      "via": "api",
+      "callers": [
+        "src/components/mcpClients/ConnectedClientsPanel.tsx:195"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.connected-clients",
+        "src/components/mcpClients/ConnectedClientsPanel.tsx:ConnectedClientsPanel",
+        "src/api/endpoints.ts:mcpClientsApi.revoke"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/minimal-pair-chains",
+      "body_keys": [],
+      "site": "src/api/minimalPairs.ts:9",
+      "client": "minimalPairsApi.list",
+      "via": "api",
+      "callers": [
+        "src/stores/minimalPairsStore.ts:57"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/detectorSets/MinimalPairs.tsx:MinimalPairsSection",
+        "src/stores/minimalPairsStore.ts:useMinimalPairsStore.loadChains",
+        "src/api/minimalPairs.ts:minimalPairsApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/minimal-pair-chains",
+      "body_keys": [
+        "flip_from",
+        "flip_to",
+        "input_version_id",
+        "max_edit_words",
+        "respond_template_id",
+        "rubric_id",
+        "sample_size",
+        "seed_splits",
+        "text_column"
+      ],
+      "site": "src/api/minimalPairs.ts:12",
+      "client": "minimalPairsApi.start",
+      "via": "api",
+      "callers": [
+        "src/stores/minimalPairsStore.ts:65"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/detectorSets/MinimalPairs.tsx:MinimalPairsSection",
+        "src/components/detectorSets/MinimalPairs.tsx:NewChainForm",
+        "src/stores/minimalPairsStore.ts:useMinimalPairsStore.startChain",
+        "src/api/minimalPairs.ts:minimalPairsApi.start"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/minimal-pair-chains/plan",
+      "body_keys": [
+        "flip_from",
+        "flip_to",
+        "input_version_id",
+        "max_edit_words",
+        "respond_template_id",
+        "rubric_id",
+        "sample_size",
+        "seed_splits",
+        "text_column"
+      ],
+      "site": "src/api/minimalPairs.ts:11",
+      "client": "minimalPairsApi.plan",
+      "via": "api",
+      "callers": [
+        "src/stores/minimalPairsStore.ts:45"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/detectorSets/MinimalPairs.tsx:MinimalPairsSection",
+        "src/components/detectorSets/MinimalPairs.tsx:NewChainForm",
+        "src/stores/minimalPairsStore.ts:useMinimalPairsStore.planChain",
+        "src/api/minimalPairs.ts:minimalPairsApi.plan"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/minimal-pair-chains/{}/cancel",
+      "body_keys": [],
+      "site": "src/api/minimalPairs.ts:14",
+      "client": "minimalPairsApi.cancel",
+      "via": "api",
+      "callers": [
+        "src/stores/minimalPairsStore.ts:84"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/detectorSets/MinimalPairs.tsx:MinimalPairsSection",
+        "src/stores/minimalPairsStore.ts:useMinimalPairsStore.cancelChain",
+        "src/api/minimalPairs.ts:minimalPairsApi.cancel"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/minimal-pair-chains/{}/resume",
+      "body_keys": [],
+      "site": "src/api/minimalPairs.ts:13",
+      "client": "minimalPairsApi.resume",
+      "via": "api",
+      "callers": [
+        "src/stores/minimalPairsStore.ts:76"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/detectorSets/MinimalPairs.tsx:MinimalPairsSection",
+        "src/stores/minimalPairsStore.ts:useMinimalPairsStore.resumeChain",
+        "src/api/minimalPairs.ts:minimalPairsApi.resume"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/model-terms/{}",
+      "body_keys": [],
+      "site": "src/api/publishing.ts:40",
+      "client": "publishingApi.modelTerms",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:201",
+        "src/stores/publishStore.ts:209"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore.addTermsNote",
+        "src/api/publishing.ts:publishingApi.modelTerms"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/model-terms/{}/notes",
+      "body_keys": [
+        "text",
+        "training_on_outputs"
+      ],
+      "site": "src/api/publishing.ts:42",
+      "client": "publishingApi.addTermsNote",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:208"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore.addTermsNote",
+        "src/api/publishing.ts:publishingApi.addTermsNote"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operators",
+      "body_keys": [],
+      "site": "src/api/operators.ts:45",
+      "client": "operatorsApi.list",
+      "via": "api",
+      "callers": [
+        "src/components/recipes/operatorChoices.ts:55",
+        "src/stores/curationStore.ts:369",
+        "src/stores/operatorsStore.ts:78"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.operators",
+        "src/components/operators/OperatorsPanel.tsx:OperatorsPanel",
+        "src/stores/operatorsStore.ts:useOperatorsStore.fetchCatalogue",
+        "src/api/operators.ts:operatorsApi.list"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operators/allowlist",
+      "body_keys": [],
+      "site": "src/api/operators.ts:55",
+      "client": "operatorsApi.allowlist",
+      "via": "api",
+      "callers": [
+        "src/stores/operatorsStore.ts:143"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.operators",
+        "src/components/operators/OperatorsPanel.tsx:OperatorsPanel",
+        "src/stores/operatorsStore.ts:useOperatorsStore.fetchAllowlist",
+        "src/api/operators.ts:operatorsApi.allowlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operators/allowlist",
+      "body_keys": [
+        "distribution",
+        "distribution_version",
+        "entry_point",
+        "reason"
+      ],
+      "site": "src/api/operators.ts:56",
+      "client": "operatorsApi.allow",
+      "via": "api",
+      "callers": [
+        "src/stores/operatorsStore.ts:151"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.operators",
+        "src/components/operators/OperatorsPanel.tsx:OperatorsPanel",
+        "src/stores/operatorsStore.ts:useOperatorsStore.changeAllowlist",
+        "src/api/operators.ts:operatorsApi.allow"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operators/allowlist/revoke",
+      "body_keys": [
+        "distribution",
+        "distribution_version",
+        "entry_point",
+        "reason"
+      ],
+      "site": "src/api/operators.ts:57",
+      "client": "operatorsApi.revoke",
+      "via": "api",
+      "callers": [
+        "src/stores/operatorsStore.ts:151"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.operators",
+        "src/components/operators/OperatorsPanel.tsx:OperatorsPanel",
+        "src/stores/operatorsStore.ts:useOperatorsStore.changeAllowlist",
+        "src/api/operators.ts:operatorsApi.revoke"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operators/previews/{}",
+      "body_keys": [],
+      "site": "src/api/operators.ts:36",
+      "client": "poll",
+      "via": "api",
+      "callers": [
+        "src/api/operators.ts:52",
+        "src/api/operators.ts:54"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.operators",
+        "src/components/operators/OperatorsPanel.tsx:OperatorsPanel",
+        "src/components/operators/OperatorDetail.tsx:OperatorDetail",
+        "src/stores/operatorsStore.ts:useOperatorsStore.fetchStatistics",
+        "src/api/operators.ts:operatorsApi.statistics",
+        "src/api/operators.ts:poll"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operators/schema-subset",
+      "body_keys": [],
+      "site": "src/api/operators.ts:48",
+      "client": "operatorsApi.schemaSubset",
+      "via": "api",
+      "callers": [
+        "src/stores/operatorsStore.ts:91"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.operators",
+        "src/components/operators/OperatorsPanel.tsx:OperatorsPanel",
+        "src/stores/operatorsStore.ts:useOperatorsStore.fetchSubset",
+        "src/api/operators.ts:operatorsApi.schemaSubset"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operators/upgrade-plan",
+      "body_keys": [
+        "recipe_body"
+      ],
+      "site": "src/api/recipes.ts:28",
+      "client": "recipesApi.upgradePlan",
+      "via": "api",
+      "callers": [
+        "src/stores/recipesStore.ts:191"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.recipes",
+        "src/components/panels/RecipesPanel.tsx:RecipesPanel",
+        "src/stores/recipesStore.ts:useRecipesStore.planUpgrade",
+        "src/api/recipes.ts:recipesApi.upgradePlan"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operators/{}/{}",
+      "body_keys": [],
+      "site": "src/api/operators.ts:46",
+      "client": "operatorsApi.get",
+      "via": "api",
+      "callers": [
+        "src/components/recipes/StepRow.tsx:31",
+        "src/stores/curationStore.ts:378",
+        "src/stores/operatorsStore.ts:99"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.operators",
+        "src/components/operators/OperatorsPanel.tsx:OperatorsPanel",
+        "src/stores/operatorsStore.ts:useOperatorsStore.selectOperator",
+        "src/api/operators.ts:operatorsApi.get"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operators/{}/{}/preview",
+      "body_keys": [
+        "input",
+        "params",
+        "sample_size",
+        "seed"
+      ],
+      "site": "src/api/operators.ts:52",
+      "client": "operatorsApi.preview",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:262",
+        "src/stores/operatorsStore.ts:120"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.operators",
+        "src/components/operators/OperatorsPanel.tsx:OperatorsPanel",
+        "src/components/operators/OperatorDetail.tsx:OperatorDetail",
+        "src/stores/operatorsStore.ts:useOperatorsStore.runPreview",
+        "src/api/operators.ts:operatorsApi.preview"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operators/{}/{}/statistics",
+      "body_keys": [
+        "input",
+        "params",
+        "sample_size",
+        "seed"
+      ],
+      "site": "src/api/operators.ts:54",
+      "client": "operatorsApi.statistics",
+      "via": "api",
+      "callers": [
+        "src/stores/operatorsStore.ts:134"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.operators",
+        "src/components/operators/OperatorsPanel.tsx:OperatorsPanel",
+        "src/components/operators/OperatorDetail.tsx:OperatorDetail",
+        "src/stores/operatorsStore.ts:useOperatorsStore.fetchStatistics",
+        "src/api/operators.ts:operatorsApi.statistics"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operators/{}/{}/validate",
+      "body_keys": [
+        "params"
+      ],
+      "site": "src/api/operators.ts:50",
+      "client": "operatorsApi.validate",
+      "via": "api",
+      "callers": [
+        "src/stores/operatorsStore.ts:107"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.operators",
+        "src/components/operators/OperatorsPanel.tsx:OperatorsPanel",
+        "src/components/operators/OperatorDetail.tsx:OperatorDetail",
+        "src/stores/operatorsStore.ts:useOperatorsStore.validateParams",
+        "src/api/operators.ts:operatorsApi.validate"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/publish-builds/{}",
+      "body_keys": [],
+      "site": "src/api/publishing.ts:27",
+      "client": "publishingApi.getBuild",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:125",
+        "src/stores/publishStore.ts:82"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore",
+        "src/api/publishing.ts:publishingApi.getBuild"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/publish-check-runs/{}",
+      "body_keys": [],
+      "site": "src/api/publishing.ts:30",
+      "client": "publishingApi.getCheckRun",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:147",
+        "src/stores/publishStore.ts:88"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore",
+        "src/api/publishing.ts:publishingApi.getCheckRun"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/publishes",
+      "body_keys": [],
+      "site": "src/api/publishing.ts:36",
+      "client": "publishingApi.listPublishes",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:193"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore.fetchHistory",
+        "src/api/publishing.ts:publishingApi.listPublishes"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/publishes",
+      "body_keys": [
+        "build_id",
+        "card_prose",
+        "repo_id",
+        "version_id",
+        "visibility"
+      ],
+      "site": "src/api/publishing.ts:34",
+      "client": "publishingApi.publish",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:159"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore.publish",
+        "src/api/publishing.ts:publishingApi.publish"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/publishes/{}/card",
+      "body_keys": [
+        "card_prose"
+      ],
+      "site": "src/api/publishing.ts:45",
+      "client": "publishingApi.pushCard",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:236"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore.pushCard",
+        "src/api/publishing.ts:publishingApi.pushCard"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/publishes/{}/reverify",
+      "body_keys": [],
+      "site": "src/api/publishing.ts:35",
+      "client": "publishingApi.reverify",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:176"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore.reverify",
+        "src/api/publishing.ts:publishingApi.reverify"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/purge",
+      "body_keys": [
+        "items",
+        "reason"
+      ],
+      "site": "src/api/purge.ts:11",
+      "client": "purgeApi.purge",
+      "via": "api",
+      "callers": [
+        "src/stores/purgeStore.ts:43"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/common/PurgeControls.tsx:PurgeBar",
+        "src/components/common/PurgeControls.tsx:PurgeDialog",
+        "src/stores/purgeStore.ts:usePurgeStore.purgeItems",
+        "src/api/purge.ts:purgeApi.purge"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/purge/plan",
+      "body_keys": [
+        "items"
+      ],
+      "site": "src/api/purge.ts:8",
+      "client": "purgeApi.plan",
+      "via": "api",
+      "callers": [
+        "src/stores/purgeStore.ts:29"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/common/PurgeControls.tsx:usePurgeSelection",
+        "src/stores/purgeStore.ts:usePurgeStore.planPurge",
+        "src/api/purge.ts:purgeApi.plan"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recipe-drafts",
+      "body_keys": [],
+      "site": "src/api/drafts.ts:9",
+      "client": "draftsApi.list",
+      "via": "api",
+      "callers": [
+        "src/stores/draftsStore.ts:92"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/recipes/SavedDrafts.tsx:SavedDrafts",
+        "src/stores/draftsStore.ts:useDraftsStore.fetchDrafts",
+        "src/api/drafts.ts:draftsApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recipe-drafts",
+      "body_keys": [
+        "flow_state"
+      ],
+      "site": "src/api/drafts.ts:11",
+      "client": "draftsApi.create",
+      "via": "api",
+      "callers": [
+        "src/stores/draftsStore.ts:116",
+        "src/stores/draftsStore.ts:79"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/stores/draftsStore.ts:useDraftsStore.loadDraft",
+        "src/api/drafts.ts:draftsApi.create"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/recipe-drafts/{}",
+      "body_keys": [],
+      "site": "src/api/drafts.ts:13",
+      "client": "draftsApi.remove",
+      "via": "api",
+      "callers": [
+        "src/stores/draftsStore.ts:182"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/stores/draftsStore.ts:useDraftsStore.discardDraft",
+        "src/api/drafts.ts:draftsApi.remove"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recipe-drafts/{}",
+      "body_keys": [],
+      "site": "src/api/drafts.ts:10",
+      "client": "draftsApi.get",
+      "via": "api",
+      "callers": [
+        "src/stores/draftsStore.ts:102",
+        "src/stores/draftsStore.ts:173"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/stores/draftsStore.ts:useDraftsStore.openDraft",
+        "src/api/drafts.ts:draftsApi.get"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/recipe-drafts/{}",
+      "body_keys": [
+        "body",
+        "dataset_id",
+        "flow_state",
+        "inputs",
+        "name",
+        "recipe_id",
+        "step_labels"
+      ],
+      "site": "src/api/drafts.ts:12",
+      "client": "draftsApi.update",
+      "via": "api",
+      "callers": [
+        "src/stores/draftsStore.ts:152"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/stores/draftsStore.ts:useDraftsStore.flushDraft",
+        "src/api/drafts.ts:draftsApi.update"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recipe-drafts/{}/save",
+      "body_keys": [
+        "recipe_name"
+      ],
+      "site": "src/api/drafts.ts:15",
+      "client": "draftsApi.save",
+      "via": "api",
+      "callers": [
+        "src/stores/draftsStore.ts:172"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/stores/draftsStore.ts:useDraftsStore.saveAsRevision",
+        "src/api/drafts.ts:draftsApi.save"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recipes",
+      "body_keys": [],
+      "site": "src/api/recipes.ts:14",
+      "client": "recipesApi.list",
+      "via": "api",
+      "callers": [
+        "src/stores/recipesStore.ts:69"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.recipes",
+        "src/components/panels/RecipesPanel.tsx:RecipesPanel",
+        "src/stores/recipesStore.ts:useRecipesStore.fetchRecipes",
+        "src/api/recipes.ts:recipesApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recipes",
+      "body_keys": [
+        "body",
+        "description",
+        "name",
+        "step_labels"
+      ],
+      "site": "src/api/recipes.ts:17",
+      "client": "recipesApi.create",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:278",
+        "src/stores/recipesStore.ts:103"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.recipes",
+        "src/components/panels/RecipesPanel.tsx:RecipesPanel",
+        "src/stores/recipesStore.ts:useRecipesStore.createRecipe",
+        "src/api/recipes.ts:recipesApi.create"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recipes/import",
+      "body_keys": "multipart",
+      "site": "src/api/recipes.ts:41",
+      "client": "recipesApi.importFile",
+      "via": "fetch",
+      "callers": [
+        "src/stores/recipesStore.ts:156"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.recipes",
+        "src/components/panels/RecipesPanel.tsx:RecipesPanel",
+        "src/stores/recipesStore.ts:useRecipesStore.importRecipe",
+        "src/api/recipes.ts:recipesApi.importFile"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recipes/validate",
+      "body_keys": [
+        "body"
+      ],
+      "site": "src/api/recipes.ts:23",
+      "client": "recipesApi.validate",
+      "via": "api",
+      "callers": [
+        "src/stores/draftsStore.ts:197",
+        "src/stores/recipesStore.ts:92"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/stores/draftsStore.ts:useDraftsStore.validateDraft",
+        "src/api/recipes.ts:recipesApi.validate"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recipes/{}",
+      "body_keys": [],
+      "site": "src/api/recipes.ts:15",
+      "client": "recipesApi.get",
+      "via": "api",
+      "callers": [
+        "src/stores/recipesStore.ts:177",
+        "src/stores/recipesStore.ts:81"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/stores/recipesStore.ts:useRecipesStore.planBuild",
+        "src/api/recipes.ts:recipesApi.get"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recipes/{}/archive",
+      "body_keys": [],
+      "site": "src/api/recipes.ts:22",
+      "client": "recipesApi.archive",
+      "via": "api",
+      "callers": [
+        "src/stores/recipesStore.ts:139"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.recipes",
+        "src/components/panels/RecipesPanel.tsx:RecipesPanel",
+        "src/stores/recipesStore.ts:useRecipesStore.archiveRecipe",
+        "src/api/recipes.ts:recipesApi.archive"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recipes/{}/build",
+      "body_keys": [
+        "dataset_id",
+        "inputs",
+        "seed"
+      ],
+      "site": "src/api/recipes.ts:24",
+      "client": "recipesApi.build",
+      "via": "api",
+      "callers": [
+        "src/stores/recipesStore.ts:168"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/stores/recipesStore.ts:useRecipesStore.buildFromRecipe",
+        "src/api/recipes.ts:recipesApi.build"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recipes/{}/clone",
+      "body_keys": [
+        "name",
+        "revision_id"
+      ],
+      "site": "src/api/recipes.ts:21",
+      "client": "recipesApi.clone",
+      "via": "api",
+      "callers": [
+        "src/stores/recipesStore.ts:127"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.recipes",
+        "src/components/panels/RecipesPanel.tsx:RecipesPanel",
+        "src/stores/recipesStore.ts:useRecipesStore.cloneRecipe",
+        "src/api/recipes.ts:recipesApi.clone"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recipes/{}/revisions",
+      "body_keys": [
+        "body",
+        "step_labels"
+      ],
+      "site": "src/api/recipes.ts:19",
+      "client": "recipesApi.revise",
+      "via": "api",
+      "callers": [
+        "src/stores/recipesStore.ts:115"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.recipes",
+        "src/components/panels/RecipesPanel.tsx:RecipesPanel",
+        "src/stores/recipesStore.ts:useRecipesStore.reviseRecipe",
+        "src/api/recipes.ts:recipesApi.revise"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recipes/{}/revisions/{}/export",
+      "body_keys": [],
+      "site": "src/api/recipes.ts:34",
+      "client": "recipesApi.exportBlob",
+      "via": "fetch",
+      "callers": [
+        "src/stores/recipesStore.ts:148"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.recipes",
+        "src/components/panels/RecipesPanel.tsx:RecipesPanel",
+        "src/stores/recipesStore.ts:useRecipesStore.exportRecipe",
+        "src/api/recipes.ts:recipesApi.exportBlob"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction-links",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:95",
+      "client": "labelingApi.links",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:411"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/guided/GuidedStepHost.tsx:GuidedStepHost",
+        "src/components/labeling/guidedStep.label.tsx:panel.Component",
+        "src/components/labeling/guidedStep.label.tsx:LabelGuidedStep",
+        "src/components/labeling/LabelStep.tsx:LabelStep",
+        "src/components/labeling/LinkEvaluation.tsx:ReproductionRefusalBlock",
+        "src/stores/labelingStore.ts:useLabelingStore.loadLinks",
+        "src/api/labeling.ts:labelingApi.links"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/reproduction-links",
+      "body_keys": [
+        "input_column",
+        "label_column",
+        "mistudio_probe_id",
+        "probe_dataset_id",
+        "split",
+        "version_id"
+      ],
+      "site": "src/api/labeling.ts:91",
+      "client": "labelingApi.createLink",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:345"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/guided/GuidedStepHost.tsx:GuidedStepHost",
+        "src/components/labeling/guidedStep.label.tsx:panel.Component",
+        "src/components/labeling/guidedStep.label.tsx:LabelGuidedStep",
+        "src/components/labeling/LabelStep.tsx:LabelStep",
+        "src/components/labeling/LinkEvaluation.tsx:ReproductionRefusalBlock",
+        "src/stores/labelingStore.ts:useLabelingStore.createLink",
+        "src/api/labeling.ts:labelingApi.createLink"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/reproduction-links/{}",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:93",
+      "client": "labelingApi.deleteLink",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:419"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/components/guided/GuidedStepHost.tsx:GuidedStepHost",
+        "src/components/labeling/guidedStep.label.tsx:panel.Component",
+        "src/components/labeling/guidedStep.label.tsx:LabelGuidedStep",
+        "src/components/labeling/LabelStep.tsx:LabelStep",
+        "src/components/labeling/LinkEvaluation.tsx:ReproductionRefusalBlock",
+        "src/components/labeling/LinkEvaluation.tsx:LinkList",
+        "src/stores/labelingStore.ts:useLabelingStore.deleteLink",
+        "src/api/labeling.ts:labelingApi.deleteLink"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/results/agreement/{}/download-url",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:85",
+      "client": "labelingApi.agreementDownloadUrl",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:198"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/LabelRunDetail.tsx:LabelRunDetail",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.downloadTable",
+        "src/api/labeling.ts:labelingApi.agreementDownloadUrl"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/results/census/{}/download-url",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:63",
+      "client": "versionsApi.censusDownloadUrl",
+      "via": "api",
+      "callers": [
+        "src/stores/versionsStore.ts:201"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/behaviour/Behaviour017.tsx:CensusBlock",
+        "src/components/behaviour/Behaviour017.tsx:DownloadWholeTable",
+        "src/stores/versionsStore.ts:useVersionsStore.resultDownloadUrl",
+        "src/api/datasets.ts:versionsApi.censusDownloadUrl"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/results/labels/{}/download-url",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:83",
+      "client": "labelingApi.labelsDownloadUrl",
+      "via": "api",
+      "callers": [
+        "src/stores/labelRunsStore.ts:198"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/LabelRunDetail.tsx:LabelRunDetail",
+        "src/stores/labelRunsStore.ts:useLabelRunsStore.downloadTable",
+        "src/api/labeling.ts:labelingApi.labelsDownloadUrl"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/results/proof/{}/download-url",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:65",
+      "client": "versionsApi.proofDownloadUrl",
+      "via": "api",
+      "callers": [
+        "src/stores/versionsStore.ts:201"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/behaviour/Behaviour017.tsx:CensusBlock",
+        "src/components/behaviour/Behaviour017.tsx:DownloadWholeTable",
+        "src/stores/versionsStore.ts:useVersionsStore.resultDownloadUrl",
+        "src/api/datasets.ts:versionsApi.proofDownloadUrl"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/review-items/{}/decisions",
+      "body_keys": [],
+      "site": "src/api/review.ts:16",
+      "client": "reviewApi.history",
+      "via": "api",
+      "callers": [
+        "src/stores/reviewStore.ts:201"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.review",
+        "src/components/panels/ReviewPanel.tsx:ReviewPanel",
+        "src/stores/reviewStore.ts:useReviewStore.fetchHistory",
+        "src/api/review.ts:reviewApi.history"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/review-items/{}/decisions",
+      "body_keys": [
+        "decision",
+        "override_label",
+        "reason"
+      ],
+      "site": "src/api/review.ts:15",
+      "client": "reviewApi.decide",
+      "via": "api",
+      "callers": [
+        "src/stores/reviewStore.ts:186"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.review",
+        "src/components/panels/ReviewPanel.tsx:ReviewPanel",
+        "src/stores/reviewStore.ts:useReviewStore.decide",
+        "src/api/review.ts:reviewApi.decide"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/review-queues",
+      "body_keys": [],
+      "site": "src/api/review.ts:8",
+      "client": "reviewApi.queues",
+      "via": "api",
+      "callers": [
+        "src/stores/reviewStore.ts:84"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.calibration",
+        "src/components/panels/CalibrationPanel.tsx:CalibrationPanel",
+        "src/stores/reviewStore.ts:useReviewStore.fetchQueues",
+        "src/api/review.ts:reviewApi.queues"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/review-queues",
+      "body_keys": [
+        "kind",
+        "label_run_id",
+        "label_set",
+        "question",
+        "show_model_output",
+        "size",
+        "version_id"
+      ],
+      "site": "src/api/review.ts:12",
+      "client": "reviewApi.createQueue",
+      "via": "api",
+      "callers": [
+        "src/stores/reviewStore.ts:209"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.review",
+        "src/components/panels/ReviewPanel.tsx:ReviewPanel",
+        "src/components/review/CreateQueueDialog.tsx:CreateQueueDialog",
+        "src/stores/reviewStore.ts:useReviewStore.createQueue",
+        "src/api/review.ts:reviewApi.createQueue"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/review-queues/{}/close",
+      "body_keys": [
+        "reason"
+      ],
+      "site": "src/api/review.ts:10",
+      "client": "reviewApi.closeQueue",
+      "via": "api",
+      "callers": [
+        "src/stores/reviewStore.ts:92"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.review",
+        "src/components/panels/ReviewPanel.tsx:ReviewPanel",
+        "src/stores/reviewStore.ts:useReviewStore.closeQueue",
+        "src/api/review.ts:reviewApi.closeQueue"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/review-queues/{}/items",
+      "body_keys": [],
+      "site": "src/api/review.ts:14",
+      "client": "reviewApi.items",
+      "via": "api",
+      "callers": [
+        "src/stores/reviewStore.ts:129"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.review",
+        "src/components/panels/ReviewPanel.tsx:ReviewPanel",
+        "src/stores/reviewStore.ts:useReviewStore.fetchItems",
+        "src/api/review.ts:reviewApi.items"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/reward-marks",
+      "body_keys": [
+        "mistudio_probe_id",
+        "reason"
+      ],
+      "site": "src/api/detectorSets.ts:56",
+      "client": "detectorSetsApi.markReward",
+      "via": "api",
+      "callers": [
+        "src/stores/detectorSetsStore.ts:387"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.detector-sets",
+        "src/components/panels/DetectorSetsPanel.tsx:DetectorSetsPanel",
+        "src/components/panels/DetectorSetsPanel.tsx:SetDetail",
+        "src/stores/detectorSetsStore.ts:useDetectorSetsStore.markReward",
+        "src/api/detectorSets.ts:detectorSetsApi.markReward"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/rubrics",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:40",
+      "client": "labelingApi.rubrics",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:173"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/RubricLibrary.tsx:RubricLibrary",
+        "src/stores/labelingStore.ts:useLabelingStore.fetchRubrics",
+        "src/api/labeling.ts:labelingApi.rubrics"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rubrics",
+      "body_keys": [
+        "behaviour_key",
+        "body",
+        "name"
+      ],
+      "site": "src/api/labeling.ts:41",
+      "client": "labelingApi.createRubric",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:181"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/RubricLibrary.tsx:RubricLibrary",
+        "src/components/labeling/RubricLibrary.tsx:RubricForm",
+        "src/stores/labelingStore.ts:useLabelingStore.createRubric",
+        "src/api/labeling.ts:labelingApi.createRubric"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rubrics/import",
+      "body_keys": "unresolved",
+      "site": "src/api/labeling.ts:43",
+      "client": "labelingApi.importRubric",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:221"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/RubricLibrary.tsx:RubricLibrary",
+        "src/stores/labelingStore.ts:useLabelingStore.importRubric",
+        "src/api/labeling.ts:labelingApi.importRubric"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/rubrics/{}",
+      "body_keys": [
+        "behaviour_key"
+      ],
+      "site": "src/api/labeling.ts:47",
+      "client": "labelingApi.setRubricBehaviour",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:203"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/RubricLibrary.tsx:RubricLibrary",
+        "src/components/labeling/RubricLibrary.tsx:BehaviourCell",
+        "src/stores/labelingStore.ts:useLabelingStore.setRubricBehaviour",
+        "src/api/labeling.ts:labelingApi.setRubricBehaviour"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rubrics/{}/clone",
+      "body_keys": [
+        "body"
+      ],
+      "site": "src/api/labeling.ts:44",
+      "client": "labelingApi.cloneRubric",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:192"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/RubricLibrary.tsx:RubricLibrary",
+        "src/components/labeling/RubricLibrary.tsx:RubricForm",
+        "src/stores/labelingStore.ts:useLabelingStore.cloneRubric",
+        "src/api/labeling.ts:labelingApi.cloneRubric"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/rubrics/{}/export",
+      "body_keys": [],
+      "site": "src/api/labeling.ts:48",
+      "client": "labelingApi.exportRubric",
+      "via": "api",
+      "callers": [
+        "src/stores/labelingStore.ts:232"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.label-runs",
+        "src/components/panels/LabelRunsPanel.tsx:LabelRunsPanel",
+        "src/components/labeling/RubricLibrary.tsx:RubricLibrary",
+        "src/stores/labelingStore.ts:useLabelingStore.exportRubric",
+        "src/api/labeling.ts:labelingApi.exportRubric"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rule-derivations",
+      "body_keys": [
+        "behaviour_key",
+        "held_out_fraction",
+        "label_column",
+        "positive_values",
+        "source_version_id",
+        "text_column"
+      ],
+      "site": "src/api/ruleSignals.ts:51",
+      "client": "ruleSignalsApi.derive",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:192"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:DerivationsTab",
+        "src/components/rules/RuleSetEditor.tsx:DeriveRuleSetForm",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.deriveRuleSet",
+        "src/api/ruleSignals.ts:ruleSignalsApi.derive"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/rule-derivations/{}",
+      "body_keys": [],
+      "site": "src/api/ruleSignals.ts:35",
+      "client": "ruleSignalsApi.getDerivation",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:111"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:DerivationsTab",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.openDerivation",
+        "src/api/ruleSignals.ts:ruleSignalsApi.getDerivation"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/rule-sets",
+      "body_keys": [],
+      "site": "src/api/ruleSignals.ts:28",
+      "client": "ruleSignalsApi.listRuleSets",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:80"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSetsTab",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.fetchRuleSets",
+        "src/api/ruleSignals.ts:ruleSignalsApi.listRuleSets"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rule-sets",
+      "body_keys": [
+        "document"
+      ],
+      "site": "src/api/ruleSignals.ts:46",
+      "client": "ruleSignalsApi.save",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:154"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSetsTab",
+        "src/components/rules/RuleSetEditor.tsx:RuleSetEditor",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.saveDocument",
+        "src/api/ruleSignals.ts:ruleSignalsApi.save"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rule-sets/preview",
+      "body_keys": [
+        "name",
+        "text",
+        "version"
+      ],
+      "site": "src/api/ruleSignals.ts:38",
+      "client": "ruleSignalsApi.preview",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:120"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:PreviewTab",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.runPreview",
+        "src/api/ruleSignals.ts:ruleSignalsApi.preview"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rule-sets/preview",
+      "body_keys": [
+        "document",
+        "text"
+      ],
+      "site": "src/api/ruleSignals.ts:41",
+      "client": "ruleSignalsApi.previewDocument",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:147"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSetsTab",
+        "src/components/rules/RuleSetEditor.tsx:RuleSetEditor",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.previewDocument",
+        "src/api/ruleSignals.ts:ruleSignalsApi.previewDocument"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rule-sets/validate",
+      "body_keys": [
+        "document"
+      ],
+      "site": "src/api/ruleSignals.ts:44",
+      "client": "ruleSignalsApi.validate",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:137"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSetsTab",
+        "src/components/rules/RuleSetEditor.tsx:RuleSetEditor",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.validateDocument",
+        "src/api/ruleSignals.ts:ruleSignalsApi.validate"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/rule-sets/{}",
+      "body_keys": [],
+      "site": "src/api/ruleSignals.ts:31",
+      "client": "ruleSignalsApi.getRuleSet",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:127",
+        "src/stores/ruleSignalsStore.ts:88"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSetsTab",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.openRuleSet",
+        "src/api/ruleSignals.ts:ruleSignalsApi.getRuleSet"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rule-sets/{}/archive",
+      "body_keys": [],
+      "site": "src/api/ruleSignals.ts:49",
+      "client": "ruleSignalsApi.archive",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:165"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSetsTab",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSetDetailView",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.archiveRuleSet",
+        "src/api/ruleSignals.ts:ruleSignalsApi.archive"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rule-sets/{}/clone",
+      "body_keys": [
+        "new_behaviour_key",
+        "new_name",
+        "replacement_cases",
+        "substitutions",
+        "version"
+      ],
+      "site": "src/api/ruleSignals.ts:48",
+      "client": "ruleSignalsApi.clone",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:181"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSetsTab",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSetDetailView",
+        "src/components/rules/RuleSetEditor.tsx:RuleSetCloneForm",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.cloneRuleSet",
+        "src/api/ruleSignals.ts:ruleSignalsApi.clone"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rule-sets/{}/unarchive",
+      "body_keys": [],
+      "site": "src/api/ruleSignals.ts:50",
+      "client": "ruleSignalsApi.unarchive",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:173"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSetsTab",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.unarchiveRuleSet",
+        "src/api/ruleSignals.ts:ruleSignalsApi.unarchive"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/runner/contract",
+      "body_keys": [],
+      "site": "src/api/codeRules.ts:42",
+      "client": "codeRulesApi.contract",
+      "via": "api",
+      "callers": [
+        "src/stores/codeRulesStore.ts:121"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.code-rules",
+        "src/components/codeRules/CodeRulesPanel.tsx:CodeRulesPanel",
+        "src/stores/codeRulesStore.ts:useCodeRulesStore.fetchContract",
+        "src/api/codeRules.ts:codeRulesApi.contract"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:20",
+      "client": "settingsApi.list",
+      "via": "api",
+      "callers": [
+        "src/components/approvals/ApproveAll.tsx:96",
+        "src/stores/settingsStore.ts:48"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/settingsStore.ts:useSettingsStore.loadSettings",
+        "src/api/endpoints.ts:settingsApi.list"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings/environment",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:29",
+      "client": "settingsApi.environment",
+      "via": "api",
+      "callers": [
+        "src/components/approvals/ApproveAll.tsx:95",
+        "src/stores/settingsStore.ts:107"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/approvals/ApprovalsBanner.tsx:ApprovalsBanner",
+        "src/components/approvals/ApproveAll.tsx:ApproveAllButtons",
+        "src/components/approvals/ApproveAll.tsx:ApproveAllBatch",
+        "src/components/approvals/ApproveAll.tsx:readCurrent",
+        "src/api/endpoints.ts:settingsApi.environment"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings/pin",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:34",
+      "client": "pinApi.status",
+      "via": "api",
+      "callers": [
+        "src/stores/pinStore.ts:46"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/settings/PinPrompt.tsx:PinPrompt",
+        "src/stores/pinStore.ts:usePinStore.submitPin",
+        "src/stores/pinStore.ts:usePinStore.loadStatus",
+        "src/api/endpoints.ts:pinApi.status"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/settings/pin",
+      "body_keys": [
+        "current_pin",
+        "pin"
+      ],
+      "site": "src/api/endpoints.ts:37",
+      "client": "pinApi.set",
+      "via": "api",
+      "callers": [
+        "src/stores/pinStore.ts:78"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/settings/SettingsPinCard.tsx:SettingsPinCard",
+        "src/stores/pinStore.ts:usePinStore.setPin",
+        "src/api/endpoints.ts:pinApi.set"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/settings/pin/remove",
+      "body_keys": [
+        "current_pin"
+      ],
+      "site": "src/api/endpoints.ts:38",
+      "client": "pinApi.remove",
+      "via": "api",
+      "callers": [
+        "src/stores/pinStore.ts:90"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/settings/SettingsPinCard.tsx:SettingsPinCard",
+        "src/stores/pinStore.ts:usePinStore.removePin",
+        "src/api/endpoints.ts:pinApi.remove"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/settings/pin/session",
+      "body_keys": [
+        "pin"
+      ],
+      "site": "src/api/endpoints.ts:35",
+      "client": "pinApi.unlock",
+      "via": "api",
+      "callers": [
+        "src/stores/pinStore.ts:63"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/settings/PinPrompt.tsx:PinPrompt",
+        "src/stores/pinStore.ts:usePinStore.submitPin",
+        "src/api/endpoints.ts:pinApi.unlock"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings/shortcut-level",
+      "body_keys": [],
+      "site": "src/api/curation.ts:55",
+      "client": "curationApi.globalLevel",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:242"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/curation/ShortcutLevelControl.tsx:ShortcutLevelControl",
+        "src/stores/curationStore.ts:useCurationStore.fetchGlobalLevel",
+        "src/api/curation.ts:curationApi.globalLevel"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/settings/shortcut-level",
+      "body_keys": [
+        "margin_pp",
+        "reason"
+      ],
+      "site": "src/api/curation.ts:57",
+      "client": "curationApi.setGlobalLevel",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:250"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/curation/ShortcutLevelControl.tsx:ShortcutLevelControl",
+        "src/stores/curationStore.ts:useCurationStore.setGlobalLevel",
+        "src/api/curation.ts:curationApi.setGlobalLevel"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/settings/{}",
+      "body_keys": [],
+      "site": "src/api/endpoints.ts:24",
+      "client": "settingsApi.remove",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:123",
+        "src/stores/settingsStore.ts:67"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:OtherAppsCard",
+        "src/stores/settingsStore.ts:useSettingsStore.clearSecret",
+        "src/api/endpoints.ts:settingsApi.remove"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/settings/{}",
+      "body_keys": [
+        "reason",
+        "value"
+      ],
+      "site": "src/api/endpoints.ts:22",
+      "client": "settingsApi.put",
+      "via": "api",
+      "callers": [
+        "src/stores/settingsStore.ts:114",
+        "src/stores/settingsStore.ts:56"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.settings",
+        "src/components/panels/SettingsPanel.tsx:SettingsPanel",
+        "src/components/panels/SettingsPanel.tsx:OperatorNameCard",
+        "src/stores/settingsStore.ts:useSettingsStore.saveSetting",
+        "src/api/endpoints.ts:settingsApi.put"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sources",
+      "body_keys": [],
+      "site": "src/api/sources.ts:42",
+      "client": "sourcesApi.list",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:127",
+        "src/stores/sourcesStore.ts:136"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/stores/sourcesStore.ts:useSourcesStore.fetchSources",
+        "src/api/sources.ts:sourcesApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sources/hf",
+      "body_keys": "unresolved",
+      "site": "src/api/sources.ts:47",
+      "client": "sourcesApi.importHf",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:172"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/components/sources/ImportForm.tsx:ImportForm",
+        "src/stores/sourcesStore.ts:useSourcesStore.importHf",
+        "src/api/sources.ts:sourcesApi.importHf"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sources/hf/preview",
+      "body_keys": "unresolved",
+      "site": "src/api/sources.ts:45",
+      "client": "sourcesApi.preview",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:156"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/components/sources/ImportForm.tsx:ImportForm",
+        "src/stores/sourcesStore.ts:useSourcesStore.previewHf",
+        "src/api/sources.ts:sourcesApi.preview"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sources/hf/search",
+      "body_keys": [
+        "licences",
+        "query"
+      ],
+      "site": "src/api/sources.ts:60",
+      "client": "sourcesApi.searchHf",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:189"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/components/sources/ImportForm.tsx:ImportForm",
+        "src/stores/sourcesStore.ts:useSourcesStore.searchHf",
+        "src/api/sources.ts:sourcesApi.searchHf"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sources/index",
+      "body_keys": [
+        "column",
+        "rows",
+        "split",
+        "start"
+      ],
+      "site": "src/api/sources.ts:62",
+      "client": "sourcesApi.indexSource",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:198"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/components/sources/IndexSourceForm.tsx:IndexSourceForm",
+        "src/stores/sourcesStore.ts:useSourcesStore.createIndexSource",
+        "src/api/sources.ts:sourcesApi.indexSource"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sources/meta",
+      "body_keys": [],
+      "site": "src/api/sources.ts:36",
+      "client": "sourcesApi.meta",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:118"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/stores/sourcesStore.ts:useSourcesStore.fetchSourcesMeta",
+        "src/api/sources.ts:sourcesApi.meta"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sources/uploads",
+      "body_keys": "multipart",
+      "site": "src/api/sources.ts:52",
+      "client": "sourcesApi.upload",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:180"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/components/sources/UploadCard.tsx:UploadCard",
+        "src/stores/sourcesStore.ts:useSourcesStore.uploadFiles",
+        "src/api/sources.ts:sourcesApi.upload"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/sources/{}",
+      "body_keys": [
+        "reason"
+      ],
+      "site": "src/api/sources.ts:55",
+      "client": "sourcesApi.remove",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:227"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/components/sources/SourceDetailDrawer.tsx:SourceDetailDrawer",
+        "src/stores/sourcesStore.ts:useSourcesStore.deleteSource",
+        "src/api/sources.ts:sourcesApi.remove"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sources/{}",
+      "body_keys": [],
+      "site": "src/api/sources.ts:44",
+      "client": "sourcesApi.get",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:144"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/stores/sourcesStore.ts:useSourcesStore.fetchSource",
+        "src/api/sources.ts:sourcesApi.get"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sources/{}/annotations",
+      "body_keys": [
+        "kind",
+        "reason",
+        "redistribution",
+        "value"
+      ],
+      "site": "src/api/sources.ts:54",
+      "client": "sourcesApi.annotate",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:215"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/components/sources/SourceDetailDrawer.tsx:SourceDetailDrawer",
+        "src/components/sources/SourceDetailDrawer.tsx:AnnotationForm",
+        "src/stores/sourcesStore.ts:useSourcesStore.annotateSource",
+        "src/api/sources.ts:sourcesApi.annotate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sources/{}/profile",
+      "body_keys": [
+        "split",
+        "value_columns"
+      ],
+      "site": "src/api/sources.ts:64",
+      "client": "sourcesApi.profile",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:206"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/components/sources/SourceDetailDrawer.tsx:SourceDetailDrawer",
+        "src/components/sources/SourceDetailDrawer.tsx:ProfileSection",
+        "src/stores/sourcesStore.ts:useSourcesStore.profileSource",
+        "src/api/sources.ts:sourcesApi.profile"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sources/{}/session-data",
+      "body_keys": [
+        "session_data"
+      ],
+      "site": "src/api/sources.ts:58",
+      "client": "sourcesApi.setSessionData",
+      "via": "api",
+      "callers": [
+        "src/stores/sourcesStore.ts:239"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.datasets",
+        "src/components/panels/DatasetsPanel.tsx:DatasetsPanel",
+        "src/components/sources/SourcesList.tsx:SourcesList",
+        "src/components/sources/SourcesList.tsx:SessionData",
+        "src/stores/sourcesStore.ts:useSourcesStore.setSessionData",
+        "src/api/sources.ts:sourcesApi.setSessionData"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/steering-settings/compare",
+      "body_keys": [
+        "setting_a",
+        "setting_b"
+      ],
+      "site": "src/api/generation.ts:44",
+      "client": "generationApi.compare",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:248"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.generation",
+        "src/components/panels/GenerationPanel.tsx:GenerationPanel",
+        "src/components/generation/NewSteeredPairForm.tsx:NewSteeredPairForm",
+        "src/components/generation/AxisDiffLine.tsx:AxisDiffLine",
+        "src/stores/generationStore.ts:useGenerationStore.compareSettings",
+        "src/api/generation.ts:generationApi.compare"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/validators",
+      "body_keys": [],
+      "site": "src/api/ruleSignals.ts:32",
+      "client": "ruleSignalsApi.listValidators",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:96"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:ValidatorsTab",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.fetchValidators",
+        "src/api/ruleSignals.ts:ruleSignalsApi.listValidators"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/validators/{}/versions/{}",
+      "body_keys": [],
+      "site": "src/api/ruleSignals.ts:34",
+      "client": "ruleSignalsApi.getValidator",
+      "via": "api",
+      "callers": [
+        "src/stores/ruleSignalsStore.ts:103"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.rule-signals",
+        "src/components/rules/RuleSignalsPanel.tsx:RuleSignalsPanel",
+        "src/components/rules/RuleSignalsPanel.tsx:ValidatorsTab",
+        "src/stores/ruleSignalsStore.ts:useRuleSignalsStore.openValidator",
+        "src/api/ruleSignals.ts:ruleSignalsApi.getValidator"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:47",
+      "client": "versionsApi.list",
+      "via": "api",
+      "callers": [
+        "src/components/generation/useVersionChoices.ts:10",
+        "src/stores/versionsStore.ts:78"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/versionsStore.ts:useVersionsStore.fetchVersionList",
+        "src/api/datasets.ts:versionsApi.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions",
+      "body_keys": [
+        "dataset_id",
+        "inputs",
+        "recipe_revision_id"
+      ],
+      "site": "src/api/datasets.ts:49",
+      "client": "versionsApi.build",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:293"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/curation/versionDetailSlot.shortcutAudit.tsx:slot.Component",
+        "src/components/curation/versionDetailSlot.shortcutAudit.tsx:ShortcutAuditSlot",
+        "src/components/curation/ShortcutAuditCard.tsx:ShortcutAuditCard",
+        "src/components/curation/CellBalancerDialog.tsx:CellBalancerDialog",
+        "src/stores/curationStore.ts:useCurationStore.buildCellBalancedVersion",
+        "src/api/datasets.ts:versionsApi.build"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/plan",
+      "body_keys": [
+        "dataset_id",
+        "inputs",
+        "recipe_revision_id",
+        "seed"
+      ],
+      "site": "src/api/recipes.ts:26",
+      "client": "recipesApi.planBuild",
+      "via": "api",
+      "callers": [
+        "src/stores/recipesStore.ts:182"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/stores/recipesStore.ts:useRecipesStore.planBuild",
+        "src/api/recipes.ts:recipesApi.planBuild"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/versions/{}",
+      "body_keys": [
+        "reason"
+      ],
+      "site": "src/api/datasets.ts:57",
+      "client": "versionsApi.remove",
+      "via": "api",
+      "callers": [
+        "src/stores/versionsStore.ts:183"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/stores/versionsStore.ts:useVersionsStore.deleteVersion",
+        "src/api/datasets.ts:versionsApi.remove"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:48",
+      "client": "versionsApi.get",
+      "via": "api",
+      "callers": [
+        "src/stores/versionsStore.ts:87"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.new-dataset",
+        "src/components/panels/NewDatasetPanel.tsx:NewDatasetPanel",
+        "src/stores/versionsStore.ts:useVersionsStore.fetchVersion",
+        "src/api/datasets.ts:versionsApi.get"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/audit",
+      "body_keys": [],
+      "site": "src/api/review.ts:17",
+      "client": "reviewApi.audit",
+      "via": "api",
+      "callers": [
+        "src/stores/reviewStore.ts:219"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.review",
+        "src/components/panels/ReviewPanel.tsx:ReviewPanel",
+        "src/stores/reviewStore.ts:useReviewStore.fetchAudit",
+        "src/api/review.ts:reviewApi.audit"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/audit",
+      "body_keys": [
+        "question",
+        "size",
+        "strata_columns"
+      ],
+      "site": "src/api/generation.ts:52",
+      "client": "generationApi.audit",
+      "via": "api",
+      "callers": [
+        "src/components/generation/DiversityPanel.tsx:65"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/generation/versionDetailSlot.diversity.tsx:slot.Component",
+        "src/components/generation/versionDetailSlot.diversity.tsx:DiversitySlot",
+        "src/components/generation/DiversityPanel.tsx:DiversityPanel",
+        "src/api/generation.ts:generationApi.audit"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/audit",
+      "body_keys": [
+        "size"
+      ],
+      "site": "src/api/review.ts:18",
+      "client": "reviewApi.drawAudit",
+      "via": "api",
+      "callers": [
+        "src/stores/reviewStore.ts:227"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.review",
+        "src/components/panels/ReviewPanel.tsx:ReviewPanel",
+        "src/components/review/DrawAuditDialog.tsx:DrawAuditDialog",
+        "src/stores/reviewStore.ts:useReviewStore.drawAudit",
+        "src/api/review.ts:reviewApi.drawAudit"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/card-draft",
+      "body_keys": [],
+      "site": "src/api/publishing.ts:32",
+      "client": "publishingApi.cardDraft",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:130",
+        "src/stores/publishStore.ts:85"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore",
+        "src/api/publishing.ts:publishingApi.cardDraft"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/checks",
+      "body_keys": [
+        "name",
+        "params",
+        "split",
+        "version"
+      ],
+      "site": "src/api/curation.ts:47",
+      "client": "curationApi.runVersionCheck",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:344"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/versions/versionDetailSlot.check.tsx:slot.Component",
+        "src/components/versions/versionDetailSlot.check.tsx:VersionCheckSlot",
+        "src/stores/curationStore.ts:useCurationStore.runVersionCheck",
+        "src/api/curation.ts:curationApi.runVersionCheck"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/compare",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:55",
+      "client": "versionsApi.compare",
+      "via": "api",
+      "callers": [
+        "src/stores/versionsStore.ts:124"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/stores/versionsStore.ts:useVersionsStore.fetchCompare",
+        "src/api/datasets.ts:versionsApi.compare"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/contamination",
+      "body_keys": [],
+      "site": "src/api/curation.ts:40",
+      "client": "curationApi.contamination",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:318"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/versions/versionDetailSlot.contamination.tsx:slot.Component",
+        "src/components/versions/versionDetailSlot.contamination.tsx:ContaminationSlot",
+        "src/stores/curationStore.ts:useCurationStore.fetchContamination",
+        "src/api/curation.ts:curationApi.contamination"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/contamination",
+      "body_keys": [
+        "benchmark_source_ids",
+        "n"
+      ],
+      "site": "src/api/curation.ts:44",
+      "client": "curationApi.runContamination",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:332"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/versions/versionDetailSlot.contamination.tsx:slot.Component",
+        "src/components/versions/versionDetailSlot.contamination.tsx:ContaminationSlot",
+        "src/stores/curationStore.ts:useCurationStore.runContamination",
+        "src/api/curation.ts:curationApi.runContamination"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/diversity",
+      "body_keys": [],
+      "site": "src/api/generation.ts:48",
+      "client": "generationApi.diversity",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:271"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/generation/versionDetailSlot.diversity.tsx:slot.Component",
+        "src/components/generation/versionDetailSlot.diversity.tsx:DiversitySlot",
+        "src/components/generation/DiversityPanel.tsx:DiversityPanel",
+        "src/stores/generationStore.ts:useGenerationStore.loadDiversity",
+        "src/api/generation.ts:generationApi.diversity"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/diversity",
+      "body_keys": [],
+      "site": "src/api/generation.ts:50",
+      "client": "generationApi.requestDiversity",
+      "via": "api",
+      "callers": [
+        "src/stores/generationStore.ts:283"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/generation/versionDetailSlot.diversity.tsx:slot.Component",
+        "src/components/generation/versionDetailSlot.diversity.tsx:DiversitySlot",
+        "src/components/generation/DiversityPanel.tsx:DiversityPanel",
+        "src/stores/generationStore.ts:useGenerationStore.requestDiversity",
+        "src/api/generation.ts:generationApi.requestDiversity"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/leakage",
+      "body_keys": [],
+      "site": "src/api/curation.ts:37",
+      "client": "curationApi.leakage",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:180"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/curation/versionDetailSlot.leakage.tsx:slot.Component",
+        "src/components/curation/versionDetailSlot.leakage.tsx:LeakageSlot",
+        "src/stores/curationStore.ts:useCurationStore.fetchLeakage",
+        "src/api/curation.ts:curationApi.leakage"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/leakage",
+      "body_keys": [
+        "group_column"
+      ],
+      "site": "src/api/curation.ts:36",
+      "client": "curationApi.runLeakage",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:198"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/curation/versionDetailSlot.leakage.tsx:slot.Component",
+        "src/components/curation/versionDetailSlot.leakage.tsx:LeakageSlot",
+        "src/stores/curationStore.ts:useCurationStore.runLeakage",
+        "src/api/curation.ts:curationApi.runLeakage"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/leakage/pairs",
+      "body_keys": [],
+      "site": "src/api/curation.ts:39",
+      "client": "curationApi.leakagePairs",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:181"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/curation/versionDetailSlot.leakage.tsx:slot.Component",
+        "src/components/curation/versionDetailSlot.leakage.tsx:LeakageSlot",
+        "src/stores/curationStore.ts:useCurationStore.fetchLeakage",
+        "src/api/curation.ts:curationApi.leakagePairs"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/lineage",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:54",
+      "client": "versionsApi.lineage",
+      "via": "api",
+      "callers": [
+        "src/stores/versionsStore.ts:114"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/stores/versionsStore.ts:useVersionsStore.fetchLineage",
+        "src/api/datasets.ts:versionsApi.lineage"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/profile",
+      "body_keys": [],
+      "site": "src/api/curation.ts:34",
+      "client": "curationApi.profile",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:155"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/curation/versionDetailSlot.profile.tsx:slot.Component",
+        "src/components/curation/versionDetailSlot.profile.tsx:ProfileSlot",
+        "src/stores/curationStore.ts:useCurationStore.fetchProfile",
+        "src/api/curation.ts:curationApi.profile"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/profile",
+      "body_keys": [
+        "sample_size"
+      ],
+      "site": "src/api/curation.ts:33",
+      "client": "curationApi.runProfile",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:169"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/curation/versionDetailSlot.profile.tsx:slot.Component",
+        "src/components/curation/versionDetailSlot.profile.tsx:ProfileSlot",
+        "src/stores/curationStore.ts:useCurationStore.runProfile",
+        "src/api/curation.ts:curationApi.runProfile"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/publish-builds",
+      "body_keys": [
+        "label_column"
+      ],
+      "site": "src/api/publishing.ts:26",
+      "client": "publishingApi.startBuild",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:124"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore.previewFiles",
+        "src/api/publishing.ts:publishingApi.startBuild"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/publish-checks",
+      "body_keys": [
+        "build_id",
+        "repo_id",
+        "visibility"
+      ],
+      "site": "src/api/publishing.ts:29",
+      "client": "publishingApi.startChecks",
+      "via": "api",
+      "callers": [
+        "src/stores/publishStore.ts:141"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/stores/publishStore.ts:usePublishStore.runChecks",
+        "src/api/publishing.ts:publishingApi.startChecks"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/rows",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:51",
+      "client": "versionsApi.rows",
+      "via": "api",
+      "callers": [
+        "src/stores/versionsStore.ts:97"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/RowBrowser.tsx:RowBrowser",
+        "src/stores/versionsStore.ts:useVersionsStore.fetchRows",
+        "src/api/datasets.ts:versionsApi.rows"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/rows/history",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:53",
+      "client": "versionsApi.history",
+      "via": "api",
+      "callers": [
+        "src/stores/versionsStore.ts:105"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/RowBrowser.tsx:RowBrowser",
+        "src/stores/versionsStore.ts:useVersionsStore.findRowHistory",
+        "src/api/datasets.ts:versionsApi.history"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/shortcut-audit",
+      "body_keys": [],
+      "site": "src/api/curation.ts:22",
+      "client": "curationApi.audit",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:121"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/curation/versionDetailSlot.shortcutAudit.tsx:slot.Component",
+        "src/components/curation/versionDetailSlot.shortcutAudit.tsx:ShortcutAuditSlot",
+        "src/stores/curationStore.ts:useCurationStore.fetchAudit",
+        "src/api/curation.ts:curationApi.audit"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/shortcut-audit",
+      "body_keys": [
+        "label_column"
+      ],
+      "site": "src/api/curation.ts:21",
+      "client": "curationApi.runAudit",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:135"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/curation/versionDetailSlot.shortcutAudit.tsx:slot.Component",
+        "src/components/curation/versionDetailSlot.shortcutAudit.tsx:ShortcutAuditSlot",
+        "src/stores/curationStore.ts:useCurationStore.runAudit",
+        "src/api/curation.ts:curationApi.runAudit"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/versions/{}/shortcut-audit/cells",
+      "body_keys": [],
+      "site": "src/api/curation.ts:24",
+      "client": "curationApi.cells",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:146"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/curation/versionDetailSlot.crossTab.tsx:slot.Component",
+        "src/components/curation/versionDetailSlot.crossTab.tsx:CrossTabSlot",
+        "src/components/curation/CellSamplesDrawer.tsx:CellSamplesDrawer",
+        "src/stores/curationStore.ts:useCurationStore.fetchCellSamples",
+        "src/api/curation.ts:curationApi.cells"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/splits/{}/download-url",
+      "body_keys": [
+        "format"
+      ],
+      "site": "src/api/datasets.ts:60",
+      "client": "versionsApi.splitDownloadUrl",
+      "via": "api",
+      "callers": [
+        "src/stores/versionsStore.ts:193"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/components/versions/VersionSlotHost.tsx:VersionSlotHost",
+        "src/components/versions/versionDetailSlot.download.tsx:slot.Component",
+        "src/components/versions/versionDetailSlot.download.tsx:DownloadSlot",
+        "src/stores/versionsStore.ts:useVersionsStore.splitDownloadUrl",
+        "src/api/datasets.ts:versionsApi.splitDownloadUrl"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/trl-validation",
+      "body_keys": [
+        "target_type"
+      ],
+      "site": "src/api/curation.ts:49",
+      "client": "curationApi.validateTrl",
+      "via": "api",
+      "callers": [
+        "src/stores/curationStore.ts:357"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.publish",
+        "src/components/panels/PublishPanel.tsx:PublishPanel",
+        "src/components/publishing/ExportPanel.tsx:ExportPanel",
+        "src/stores/curationStore.ts:useCurationStore.validateTrl",
+        "src/api/curation.ts:curationApi.validateTrl"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/versions/{}/verify-rebuild",
+      "body_keys": [],
+      "site": "src/api/datasets.ts:56",
+      "client": "versionsApi.verify",
+      "via": "api",
+      "callers": [
+        "src/stores/versionsStore.ts:174"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/config/panelComponents.tsx:PANEL_COMPONENTS.version",
+        "src/components/panels/VersionDetailPanel.tsx:VersionDetailPanel",
+        "src/stores/versionsStore.ts:useVersionsStore.verifyRebuild",
+        "src/api/datasets.ts:versionsApi.verify"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/index.html",
+      "body_keys": [],
+      "site": "src/hooks/useNewVersion.ts:41",
+      "client": "useNewVersion",
+      "via": "fetch",
+      "callers": [
+        "src/components/layout/NewVersionBanner.tsx:9"
+      ],
+      "chain": [
+        "src/main.tsx:<module>",
+        "src/App.tsx:App",
+        "src/components/layout/NewVersionBanner.tsx:NewVersionBanner",
+        "src/hooks/useNewVersion.ts:useNewVersion"
+      ]
+    }
+  ],
+  "unresolved": [],
+  "unmounted": [
+    {
+      "method": "GET",
+      "path": "/api/v1/calibration-records/{}",
+      "site": "src/api/calibration.ts:18",
+      "client": "calibrationApi.record"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/calibration-status",
+      "site": "src/api/calibration.ts:28",
+      "client": "calibrationApi.status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/datasets/{}",
+      "site": "src/api/datasets.ts:35",
+      "client": "datasetsApi.get"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/detector-sets/{}/sends",
+      "site": "src/api/detectorSets.ts:49",
+      "client": "detectorSetsApi.sends"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/minimal-pair-chains/{}",
+      "site": "src/api/minimalPairs.ts:10",
+      "client": "minimalPairsApi.get"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operators/{}",
+      "site": "src/api/operators.ts:47",
+      "client": "operatorsApi.versions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/publishes/{}",
+      "site": "src/api/publishing.ts:37",
+      "client": "publishingApi.getPublish"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/review-queues/{}",
+      "site": "src/api/review.ts:11",
+      "client": "reviewApi.queue"
+    }
+  ],
+  "sockets": []
+}
