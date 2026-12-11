@@ -1,0 +1,272 @@
+# miDataworks MCP server (feature 010; ADR-016). Adapted from miWorkbench's k8s/base/mcp.yaml @ c829a2cc
+# (docs/REUSE.md): Deployment, Service, probes and Ingress hosts kept; miWorkbench's /data mount
+# dropped.
+#
+# ⚠ THIS POD HAS NO DATABASE URL, NO REDIS URL AND NO DATA VOLUME, AND MUST NEVER GET ONE.
+# Its tools reach the backend over HTTP only (DATAWORKS_API_URL), so every safety rule (the
+# approval gate, the labelling window, "who") runs in the backend's REST layer whoever calls it.
+# miWorkbench registered a tool in a pod with no database and it raised on its first real call; here
+# that shape is the design. backend/tests/unit/test_mcp_manifest_isolation.py fails if any of
+# DATABASE_URL, REDIS_URL, CELERY_BROKER_URL, a volume or a volume mount appears below.
+#
+# Cut agent access: microk8s kubectl -n midataworks scale deploy/midataworks-mcp --replicas=0
+# Requires the key MCP_BEARER_TOKEN in the Secret midataworks-secrets (docs/RUNBOOK.md, "MCP").
+# Image tag/digest managed by ArgoCD Image Updater through the one kustomization images entry.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: midataworks-mcp
+  namespace: midataworks
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: midataworks-mcp
+  template:
+    metadata:
+      labels:
+        app: midataworks-mcp
+    spec:
+      # Stateless: no volume, so no node pin.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+      containers:
+        - name: mcp-server
+          image: hitsai/midataworks-backend:latest
+          env:
+            - name: SERVICE_TYPE
+              value: mcp
+            - name: DATAWORKS_API_URL
+              value: http://midataworks-backend:8000
+            - name: MCP_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: midataworks-secrets
+                  key: MCP_BEARER_TOKEN
+            - name: MCP_AGENT_IDENTITY
+              value: agent:dataworks-mcp
+            # ENH-015: the OAuth origin table (equal to the backend API container's; the PRM
+            # document and the 401 name the origin a request arrived on), and the shared secret
+            # of the backend's /internal/mcp-auth/* routes (each token is checked there: this pod
+            # has no database). The static MCP_AUTH_TOKEN above stays accepted for D5's window.
+            - name: MCP_OAUTH_ORIGINS
+              value: "https://mcp-dataworks.hitsai.net=mcp-dataworks.hitsai.net,k8s-mcp-dataworks.hitsai.local"
+            # ENH015-F7-CFIP (operator 2026-12-02, the suite rule): CF-Connecting-IP names the client
+            # only when the socket peer is the ingress controller (MCP_OAUTH_TRUSTED_PROXIES, the pod
+            # network) AND its X-Real-IP is the tunnel's connector (MCP_TUNNEL_PEERS, cloudflared on
+            # 192.168.244.10). IPs or CIDRs, comma-separated; another install sets its own.
+            - name: MCP_OAUTH_TRUSTED_PROXIES
+              value: "10.1.0.0/16"
+            - name: MCP_TUNNEL_PEERS
+              value: "192.168.244.10/32"
+            - name: INTERNAL_API_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: midataworks-secrets
+                  key: SECRET_KEY
+            - name: MCP_TOOL_CATEGORIES
+              # All fourteen (FR-010.11; rule_signals since feature 016, code_rules since 018, jlens since 026). An explicit list overrides DEFAULT_CATEGORIES in the code,
+              # so a category missing here is OFF in production; test_reachability.py's
+              # TestMcpDeployment fails if any default is missing or any name is invalid.
+              value: "calibration,code_rules,core,curation,datasets,detector_sets,exports,generation,jlens,labeling,operators,review,rule_signals,settings"
+          ports:
+            - containerPort: 8765
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8765
+            initialDelaySeconds: 10
+            periodSeconds: 15
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8765
+            initialDelaySeconds: 20
+            periodSeconds: 30
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: midataworks-mcp
+  namespace: midataworks
+spec:
+  type: ClusterIP
+  selector:
+    app: midataworks-mcp
+  ports:
+    - port: 8765
+      targetPort: 8765
+---
+# Streamable HTTP: long-lived responses, so long timeouts and no buffering. The body limit is the
+# MCP transport ceiling (dataworks_upload_file carries at most 10 MiB decoded, base64 in one
+# JSON-RPC body: src/mcp_server/server.py MAX_REQUEST_BODY_BYTES; the upload POLICY is the
+# operator's upload limit, enforced by the backend). Bearer auth on every
+# request except /health.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: midataworks-mcp-ingress
+  namespace: midataworks
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-body-size: "16m"
+spec:
+  ingressClassName: public
+  rules:
+    - host: k8s-midataworks.hitsai.local
+      http:
+        paths:
+          - path: /mcp
+            pathType: Prefix
+            backend:
+              service:
+                name: midataworks-mcp
+                port:
+                  number: 8765
+    - host: mcp-dataworks.hitsai.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: midataworks-mcp
+                port:
+                  number: 8765
+    # The name the public proxy forwards mcp-dataworks.hitsai.net to (Cloudflare -> the operator's
+    # nginx proxy -> this ingress, with the Host header REWRITTEN to the k8s-* name; miForge's
+    # gitops/pilot/mcp.yaml pattern, miForge bd8af64). Without it the public name 404s at the proxy
+    # and never reaches any ingress log. Same paths as the dedicated LAN name.
+    - host: k8s-mcp-dataworks.hitsai.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: midataworks-mcp
+                port:
+                  number: 8765
+    # Off-LAN access (operator decision 2026-10-07): the public name the Cloudflare tunnel forwards,
+    # as miWorkbench publishes mcp-workbench.hitsai.net. Bearer auth on every request; agent calls still
+    # pass the backend's approval gates. Same paths as the LAN name.
+    - host: mcp-dataworks.hitsai.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: midataworks-mcp
+                port:
+                  number: 8765
+---
+# ENH-015 (contract constants.paths and served_by; P0 findings §4): the authorization server's
+# paths on the MCP host go to the BACKEND; everything else on the host stays with the MCP pod (the
+# Ingress above; the longer path wins). Only the https OAuth origin's Hosts carry them (operator
+# decision ENH015-O1): the public name and the name the tunnel rewrites it to. The plain-http LAN
+# names (mcp-dataworks.hitsai.local, k8s-midataworks.hitsai.local/mcp) keep the static token and
+# do not serve the flow. /internal (the token check) is routed by no Ingress.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: midataworks-mcp-oauth-ingress
+  namespace: midataworks
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"
+spec:
+  ingressClassName: public
+  rules:
+    - host: mcp-dataworks.hitsai.net
+      http:
+        paths:
+          - path: /.well-known/oauth-authorization-server
+            pathType: Exact
+            backend:
+              service:
+                name: midataworks-backend
+                port:
+                  number: 8000
+          - path: /authorize
+            pathType: Prefix
+            backend:
+              service:
+                name: midataworks-backend
+                port:
+                  number: 8000
+          - path: /token
+            pathType: Exact
+            backend:
+              service:
+                name: midataworks-backend
+                port:
+                  number: 8000
+          - path: /register
+            pathType: Exact
+            backend:
+              service:
+                name: midataworks-backend
+                port:
+                  number: 8000
+          - path: /revoke
+            pathType: Exact
+            backend:
+              service:
+                name: midataworks-backend
+                port:
+                  number: 8000
+    - host: k8s-mcp-dataworks.hitsai.local
+      http:
+        paths:
+          - path: /.well-known/oauth-authorization-server
+            pathType: Exact
+            backend:
+              service:
+                name: midataworks-backend
+                port:
+                  number: 8000
+          - path: /authorize
+            pathType: Prefix
+            backend:
+              service:
+                name: midataworks-backend
+                port:
+                  number: 8000
+          - path: /token
+            pathType: Exact
+            backend:
+              service:
+                name: midataworks-backend
+                port:
+                  number: 8000
+          - path: /register
+            pathType: Exact
+            backend:
+              service:
+                name: midataworks-backend
+                port:
+                  number: 8000
+          - path: /revoke
+            pathType: Exact
+            backend:
+              service:
+                name: midataworks-backend
+                port:
+                  number: 8000

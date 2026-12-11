@@ -1,0 +1,63 @@
+{
+  "name": "J-Lens fitting corpus: gemma-2-2b-it",
+  "description": "As the Llama recipe; the character band is read from miWorkbench's measurement for the model, or entered by the operator with its source.",
+  "model_id": "google/gemma-2-2b-it",
+  "column": "text",
+  "params": {
+    "n": 1200,
+    "min_chars": null,
+    "max_chars": null,
+    "seed": 0,
+    "concept_share_cap": 0.1,
+    "band_basis": null
+  },
+  "steps": [
+    {
+      "operator": "empty_content",
+      "version": "1.0.0",
+      "params": {}
+    },
+    {
+      "operator": "truncate_chars",
+      "version": "1.0.0",
+      "params": {
+        "column": "$column",
+        "max_chars": "$max_chars"
+      }
+    },
+    {
+      "operator": "length_band",
+      "version": "1.0.0",
+      "params": {
+        "column": "$column",
+        "unit": "characters",
+        "min_length": "$min_chars",
+        "max_length": "$max_chars"
+      }
+    },
+    {
+      "operator": "sample",
+      "version": "1.0.0",
+      "params": {
+        "mode": "count",
+        "count": "$n",
+        "seed": "$seed"
+      }
+    },
+    {
+      "operator": "split",
+      "version": "1.0.0",
+      "params": {
+        "split_names": [
+          "fit",
+          "excluded"
+        ],
+        "split_fractions": [
+          1.0,
+          0.0
+        ],
+        "held_out": []
+      }
+    }
+  ]
+}
