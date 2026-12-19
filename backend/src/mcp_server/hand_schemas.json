@@ -1,0 +1,96 @@
+{
+ "$comment": "023 FR-023.16: the tools whose answer is not one route's own, each with why. Read by scripts/generate_output_schemas.py, which expands {\"$contract\": \"<METHOD> <path> <status>\"} to that contract entry and adds the pending and unavailable branches. tests/unit/mcp/test_output_schemas.py holds every other tool to a plain route call (AST).",
+ "tools": {
+  "dataworks_get_version_manifest": {
+   "answer": {
+    "$contract": "GET /api/v1/versions/{version_id}/handoff-manifest 200"
+   },
+   "why": "manifest_after_build starts and waits for a publish build on build_required (tools/exports.py); answers the handoff manifest"
+  },
+  "dataworks_health": {
+   "answer": {
+    "$contract": "GET /api/health 200"
+   },
+   "why": "calls GET /api/health through a closure, not a plain lambda (tools/core.py dataworks_health)"
+  },
+  "dataworks_howto": {
+   "answer": {
+    "anyOf": [
+     {
+      "description": "No topic: the topics and the overview.",
+      "properties": {
+       "overview": {
+        "type": "string"
+       },
+       "topics": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       }
+      },
+      "required": [
+       "overview",
+       "topics"
+      ],
+      "type": "object"
+     },
+     {
+      "description": "One topic's text.",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "topic": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "text",
+       "topic"
+      ],
+      "type": "object"
+     }
+    ]
+   },
+   "why": "served by the MCP server itself (tools/core.py dataworks_howto); calls nothing"
+  },
+  "dataworks_propose_endpoint_role": {
+   "answer": {
+    "$contract": "PUT /api/v1/endpoint-roles/{role} 200"
+   },
+   "why": "reads the role (GET /endpoint-roles/{role}) and sends a key-less PUT merged with it (tools/settings.py, D1 G-a); answers the PUT's own answer or its pending approval"
+  },
+  "dataworks_revise_recipe": {
+   "answer": {
+    "$contract": "POST /api/v1/recipes/{recipe_id}/revisions 201"
+   },
+   "why": "lower_visibility_floor=true calls POST /recipes/{id}/revisions/lower-floor instead (train D4, D4-Q1): its 201 is RevisionOut, one of the plain revise's answers, and its 202 the pending approval"
+  },
+  "dataworks_send_detector_set": {
+   "answer": {
+    "$contract": "POST /api/v1/detector-sets/{set_id}/send 202"
+   },
+   "why": "send_waiting_for_builds waits for pending publish builds and sends again (tools/detector_sets.py); answers the send's 202"
+  },
+  "dataworks_send_detector_sets": {
+   "answer": {
+    "$contract": "POST /api/v1/detector-sets/send 202"
+   },
+   "why": "send_waiting_for_builds, as the single send, for a group (tools/detector_sets.py)"
+  },
+  "dataworks_upload_file": {
+   "answer": {
+    "anyOf": [
+     {
+      "$contract": "POST /api/v1/sources/uploads 200"
+     },
+     {
+      "$contract": "POST /api/v1/sources/uploads 202"
+     }
+    ]
+   },
+   "why": "reads the upload limit (GET /sources/meta) before a multipart upload (tools/datasets.py dataworks_upload_file); answers the upload's 200 or 202"
+  }
+ }
+}

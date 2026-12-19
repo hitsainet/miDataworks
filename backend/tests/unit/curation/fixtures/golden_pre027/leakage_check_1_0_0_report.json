@@ -1,0 +1,26 @@
+[
+ {
+  "band_layout": {
+   "bands": 8,
+   "rows": 16
+  },
+  "basis": "lexical",
+  "exact_pairs": {
+   "fresh|train": 1
+  },
+  "group_column": null,
+  "group_pairs": {},
+  "n_rows": 10,
+  "near_pairs": {
+   "fresh|train": 1
+  },
+  "pairs_artefact": null,
+  "pairs_total": 2,
+  "sample": false,
+  "sides": [
+   "fresh",
+   "train"
+  ],
+  "threshold": 0.8
+ }
+]

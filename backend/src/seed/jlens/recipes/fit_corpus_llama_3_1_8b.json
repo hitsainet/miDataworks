@@ -1,0 +1,69 @@
+{
+  "name": "J-Lens fitting corpus: Llama-3.1-8B",
+  "description": "Plain text cut and banded the way miWorkbench's J-Lens fitter reads it, sampled to n rows in one split named fit.",
+  "model_id": "meta-llama/Llama-3.1-8B",
+  "column": "text",
+  "params": {
+    "n": 1200,
+    "min_chars": 400,
+    "max_chars": 550,
+    "seed": 0,
+    "concept_share_cap": 0.1,
+    "band_basis": {
+      "source": "miworkbench_fit_default",
+      "reason": "miWorkbench's J-Lens fit defaults (n 1,200, 400 - 550 characters, seed 0)",
+      "reference": "miWorkbench backend/src/api/v1/endpoints/jlens.py:441-451",
+      "tokenizer_revision": null,
+      "upstream_max_chars": 2000
+    }
+  },
+  "steps": [
+    {
+      "operator": "empty_content",
+      "version": "1.0.0",
+      "params": {}
+    },
+    {
+      "operator": "truncate_chars",
+      "version": "1.0.0",
+      "params": {
+        "column": "$column",
+        "max_chars": "$max_chars"
+      }
+    },
+    {
+      "operator": "length_band",
+      "version": "1.0.0",
+      "params": {
+        "column": "$column",
+        "unit": "characters",
+        "min_length": "$min_chars",
+        "max_length": "$max_chars"
+      }
+    },
+    {
+      "operator": "sample",
+      "version": "1.0.0",
+      "params": {
+        "mode": "count",
+        "count": "$n",
+        "seed": "$seed"
+      }
+    },
+    {
+      "operator": "split",
+      "version": "1.0.0",
+      "params": {
+        "split_names": [
+          "fit",
+          "excluded"
+        ],
+        "split_fractions": [
+          1.0,
+          0.0
+        ],
+        "held_out": []
+      }
+    }
+  ]
+}
