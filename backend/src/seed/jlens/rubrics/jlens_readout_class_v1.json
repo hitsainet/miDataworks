@@ -1,0 +1,27 @@
+{
+  "name": "jlens-readout-class-v1",
+  "version": 3,
+  "body": {
+    "style": "pointwise",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You classify the tokens a model feature's J-Lens readout ranks highest. Answer with your reasoning first, then a last line that reads exactly VERDICT: <word>, where <word> is one of: syntactic (grammar, punctuation or word pieces), bookkeeping (positions, counters, formatting or other structure), content (a topic or meaning), or insufficient (you cannot tell). If no readout tokens are shown, answer insufficient."
+      },
+      {
+        "role": "user",
+        "content": "Top readout tokens:\n{top_tokens}\n\nWhat kind of content do these tokens carry?"
+      }
+    ],
+    "input_fields": [
+      "top_tokens"
+    ],
+    "parser": "verdict_line_v1",
+    "allowed_verdicts": [
+      "syntactic",
+      "bookkeeping",
+      "content",
+      "insufficient"
+    ]
+  }
+}

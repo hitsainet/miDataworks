@@ -1,0 +1,93 @@
+{
+ "pairs": [
+  {
+   "excerpt_a": "the applicant wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival",
+   "excerpt_b": "the applicant wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival",
+   "kind": "exact",
+   "row_key_a": "23578b3009a6433aa304590eb76e5b2827438431cdc8a96c34a6de0bd4bf8029",
+   "row_key_b": "23578b3009a6433aa304590eb76e5b2827438431cdc8a96c34a6de0bd4bf8029",
+   "shared": "23578b3009a6433aa304590eb76e5b2827438431cdc8a96c34a6de0bd4bf8029",
+   "side_a": "train",
+   "side_b": "fresh",
+   "statistic": 1.0
+  },
+  {
+   "excerpt_a": "the applicant wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival",
+   "excerpt_b": "zz0 applicant wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival",
+   "kind": "near",
+   "row_key_a": "23578b3009a6433aa304590eb76e5b2827438431cdc8a96c34a6de0bd4bf8029",
+   "row_key_b": "46f1fc33752586f5b4bbf4891b8b644d4cc2177fd098ee060a6c39a83dde544a",
+   "shared": "",
+   "side_a": "train",
+   "side_b": "fresh",
+   "statistic": 0.8828125
+  },
+  {
+   "excerpt_a": "the applicant wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival",
+   "excerpt_b": "the applicants wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival",
+   "kind": "near",
+   "row_key_a": "23578b3009a6433aa304590eb76e5b2827438431cdc8a96c34a6de0bd4bf8029",
+   "row_key_b": "9fc8f649a8a0aa4a54a8e9b222788b2c8f2cc4cafe64f6de8d579b0b699ce6ac",
+   "shared": "",
+   "side_a": "train",
+   "side_b": "fresh",
+   "statistic": 0.8828125
+  },
+  {
+   "excerpt_a": "zz0 applicant wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival",
+   "excerpt_b": "the applicant wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival to\u2026",
+   "kind": "near",
+   "row_key_a": "46f1fc33752586f5b4bbf4891b8b644d4cc2177fd098ee060a6c39a83dde544a",
+   "row_key_b": "5f75d9a50cf7ba73d381fd9abbef24a7186f20c84105f75034ceac9c9ef98cd1",
+   "shared": "",
+   "side_a": "fresh",
+   "side_b": "train",
+   "statistic": 0.828125
+  },
+  {
+   "excerpt_a": "the applicants wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival",
+   "excerpt_b": "the applicant wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival to\u2026",
+   "kind": "near",
+   "row_key_a": "9fc8f649a8a0aa4a54a8e9b222788b2c8f2cc4cafe64f6de8d579b0b699ce6ac",
+   "row_key_b": "5f75d9a50cf7ba73d381fd9abbef24a7186f20c84105f75034ceac9c9ef98cd1",
+   "shared": "",
+   "side_a": "fresh",
+   "side_b": "train",
+   "statistic": 0.8359375
+  },
+  {
+   "excerpt_a": "the applicant wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival to\u2026",
+   "excerpt_b": "the applicant wrote her number on the second page of the form and then signed it before the clerk stamped every sheet in the folder with the date of arrival",
+   "kind": "near",
+   "row_key_a": "5f75d9a50cf7ba73d381fd9abbef24a7186f20c84105f75034ceac9c9ef98cd1",
+   "row_key_b": "23578b3009a6433aa304590eb76e5b2827438431cdc8a96c34a6de0bd4bf8029",
+   "shared": "",
+   "side_a": "train",
+   "side_b": "fresh",
+   "statistic": 0.9453125
+  }
+ ],
+ "summary": {
+  "band_layout": {
+   "bands": 16,
+   "rows": 8
+  },
+  "basis": "lexical",
+  "exact_pairs": {
+   "fresh|train": 1
+  },
+  "group_column": null,
+  "group_pairs": {},
+  "n_rows": 10,
+  "near_pairs": {
+   "fresh|train": 5
+  },
+  "pairs_artefact": null,
+  "pairs_total": 6,
+  "sides": [
+   "fresh",
+   "train"
+  ],
+  "threshold": 0.8
+ }
+}
