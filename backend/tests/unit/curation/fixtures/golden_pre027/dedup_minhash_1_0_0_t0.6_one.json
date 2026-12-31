@@ -1,0 +1,68 @@
+{
+ "events": [
+  {
+   "reason_code": "near_duplicate_minhash",
+   "related_row_key": "1d34e146948c53dd4cbd895a77ce5edfd7133bc04995857c9e473159ad92516d",
+   "row_key": "23578b3009a6433aa304590eb76e5b2827438431cdc8a96c34a6de0bd4bf8029",
+   "statistic_name": "jaccard_estimate",
+   "statistic_value": 0.6015625
+  },
+  {
+   "reason_code": "near_duplicate_minhash",
+   "related_row_key": "1d34e146948c53dd4cbd895a77ce5edfd7133bc04995857c9e473159ad92516d",
+   "row_key": "23578b3009a6433aa304590eb76e5b2827438431cdc8a96c34a6de0bd4bf8029",
+   "statistic_name": "jaccard_estimate",
+   "statistic_value": 0.6015625
+  },
+  {
+   "reason_code": "near_duplicate_minhash",
+   "related_row_key": "1d34e146948c53dd4cbd895a77ce5edfd7133bc04995857c9e473159ad92516d",
+   "row_key": "46f1fc33752586f5b4bbf4891b8b644d4cc2177fd098ee060a6c39a83dde544a",
+   "statistic_name": "jaccard_estimate",
+   "statistic_value": 0.5625
+  },
+  {
+   "reason_code": "near_duplicate_minhash",
+   "related_row_key": "1d34e146948c53dd4cbd895a77ce5edfd7133bc04995857c9e473159ad92516d",
+   "row_key": "5f75d9a50cf7ba73d381fd9abbef24a7186f20c84105f75034ceac9c9ef98cd1",
+   "statistic_name": "jaccard_estimate",
+   "statistic_value": 0.5703125
+  },
+  {
+   "reason_code": "near_duplicate_minhash",
+   "related_row_key": "1d34e146948c53dd4cbd895a77ce5edfd7133bc04995857c9e473159ad92516d",
+   "row_key": "9fc8f649a8a0aa4a54a8e9b222788b2c8f2cc4cafe64f6de8d579b0b699ce6ac",
+   "statistic_name": "jaccard_estimate",
+   "statistic_value": 0.6796875
+  },
+  {
+   "reason_code": "near_duplicate_minhash",
+   "related_row_key": "1d34e146948c53dd4cbd895a77ce5edfd7133bc04995857c9e473159ad92516d",
+   "row_key": "ae62460d2e1911cd7e4d2be441c3cb729a7826376103b1b97ba5bd5965398f25",
+   "statistic_name": "jaccard_estimate",
+   "statistic_value": 0.8203125
+  }
+ ],
+ "kept": [
+  "1d34e146948c53dd4cbd895a77ce5edfd7133bc04995857c9e473159ad92516d",
+  "401895851357408c31cb9ec9fa9ec7923c3c691bcd2319dabbba1f17f5c5c101",
+  "6d8f39d0f12791920d2e6a75ea0991268e5d9f2c130a70785569dc6615fe417e",
+  "87582e597b3b83b358338795a4d2f0b87523de2484680194682130b991993e3e"
+ ],
+ "manifest": "5d81a65f6dfb659e1a80f45ece0c3ceeb6257fc28ccd3f0b69467621b2af02a5",
+ "report": [
+  {
+   "band_layout": {
+    "bands": 16,
+    "rows": 8
+   },
+   "basis": "lexical",
+   "cross_split_group_count": 0,
+   "cross_split_groups": [],
+   "groups": 1,
+   "rows_dropped": 6,
+   "threshold": 0.6,
+   "verified_pairs": 8
+  }
+ ]
+}

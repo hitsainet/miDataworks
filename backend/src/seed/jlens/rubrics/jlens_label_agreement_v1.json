@@ -1,0 +1,28 @@
+{
+  "name": "jlens-label-agreement-v1",
+  "version": 3,
+  "body": {
+    "style": "pointwise",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You judge whether an existing label describes what a model feature means. You are shown the label and the tokens the feature's J-Lens readout ranks highest. Judge the meaning, not the spelling: a synonym of the readout agrees. Answer with your reasoning first, then a last line that reads exactly VERDICT: <word>, where <word> is one of: agrees, disagrees, readout_uninformative (the tokens say nothing about meaning), or insufficient (you cannot tell). If the existing label is empty or missing, there is nothing to compare: answer insufficient, and never judge or invent a label that is not shown."
+      },
+      {
+        "role": "user",
+        "content": "Existing label:\n{existing_label}\n\nTop readout tokens:\n{top_tokens}\n\nDoes the label describe what these tokens mean?"
+      }
+    ],
+    "input_fields": [
+      "existing_label",
+      "top_tokens"
+    ],
+    "parser": "verdict_line_v1",
+    "allowed_verdicts": [
+      "agrees",
+      "disagrees",
+      "readout_uninformative",
+      "insufficient"
+    ]
+  }
+}
